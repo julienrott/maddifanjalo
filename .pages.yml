@@ -1,0 +1,56 @@
+# Configuration Pages CMS — https://pagescms.org
+# Interface d'admin : https://app.pagescms.org (connexion GitHub, choisir ce repo)
+media:
+  - name: photos
+    label: Photos
+    input: public/images/photos
+    output: /images/photos
+
+content:
+  - name: settings
+    label: Paramètres du site
+    path: src/data/settings.json
+    type: data
+    format: json
+    fields:
+      - { name: title, label: Titre du site, type: string }
+      - { name: tagline, label: Sous-titre, type: string }
+      - { name: description, label: Description (meta SEO), type: text }
+      - { name: heroTitle, label: Grand titre (accueil), type: string }
+      - { name: heroSubtitle, label: Phrase d'accroche (accueil), type: string }
+      - { name: aboutTitle, label: Titre section « À propos », type: string }
+      - { name: aboutText, label: Texte « À propos », type: text, description: "Présentez l'élevage, les races, la philosophie." }
+      - { name: email, label: E-mail, type: string }
+      - { name: phone, label: Téléphone, type: string }
+      - { name: address, label: Adresse / localisation, type: string }
+      - { name: facebook, label: Lien Facebook, type: string }
+      - { name: instagram, label: Lien Instagram, type: string }
+
+  - name: videos
+    label: Vidéos YouTube
+    path: src/data/videos.json
+    type: file
+    format: json
+    fields:
+      - name: items
+        label: Vidéos
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Titre, type: string }
+          - { name: url, label: Lien YouTube, type: string, description: "Collez l'URL de la vidéo (youtube.com/watch?v=... ou youtu.be/...)" }
+          - { name: description, label: Description (optionnel), type: text }
+
+  - name: photos
+    label: Photos
+    path: src/data/photos.json
+    type: file
+    format: json
+    fields:
+      - name: items
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Légende, type: string }
+          - { name: image, label: Image, type: image }
