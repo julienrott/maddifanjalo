@@ -30,7 +30,7 @@ content:
       - { name: instagram2, label: Lien Instagram 2, type: string }
 
   - name: videos
-    label: Vidéos YouTube
+    label: Vidéos
     path: src/data/videos.json
     type: file
     format: json
@@ -41,7 +41,9 @@ content:
         list: true
         fields:
           - { name: title, label: Titre, type: string }
-          - { name: url, label: Lien YouTube, type: string, description: "Collez l'URL de la vidéo (youtube.com/watch?v=... ou youtu.be/...)" }
+          - { name: url, label: Lien YouTube, type: string, description: "Collez l'URL de la vidéo (youtube.com/watch?v=... ou youtu.be/...). Laisser vide si fichier local." }
+          - { name: file, label: Fichier vidéo local (mp4), type: string, description: "Nom du fichier dans public/videos/ (ex: presentation.mp4). Prévaut sur le lien YouTube s'il est rempli." }
+          - { name: poster, label: Image d'affiche du fichier local (jpg), type: string, description: "ex: presentation_poster.jpg dans public/videos/" }
           - { name: description, label: Description (optionnel), type: text }
 
   - name: photos

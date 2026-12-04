@@ -179,8 +179,8 @@ const instaCards = [
       {videos.items.length > 0 && (
         <div class="grid">
           {videos.items.map((v) => {
-            const id = youtubeId(v.url);
-            return id && (
+            const id = v.url ? youtubeId(v.url) : null;
+            if (id) return (
               <div class="card">
                 <iframe
                   src={'https://www.youtube.com/embed/' + id}
@@ -195,6 +195,16 @@ const instaCards = [
                 </div>
               </div>
             );
+            if (v.file) return (
+              <div class="card">
+                <video controls preload="metadata" poster={base + 'videos/' + v.poster} src={base + 'videos/' + v.file}></video>
+                <div class="card-body">
+                  <h3>{v.title}</h3>
+                  {v.description && <p>{v.description}</p>}
+                </div>
+              </div>
+            );
+            return null;
           })}
         </div>
       )}
