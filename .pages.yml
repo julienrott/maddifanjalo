@@ -15,6 +15,7 @@ content:
     fields:
       - { name: title, label: Titre du site, type: string }
       - { name: tagline, label: Sous-titre, type: string }
+      - { name: constructionNotice, label: Bandeau « site en construction », type: string, description: "Laisser vide pour masquer le bandeau." }
       - { name: description, label: Description (meta SEO), type: text }
       - { name: heroTitle, label: Grand titre (accueil), type: string }
       - { name: heroSubtitle, label: Phrase d'accroche (accueil), type: string }

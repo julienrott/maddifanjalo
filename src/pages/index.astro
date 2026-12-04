@@ -29,6 +29,14 @@ function youtubeId(url: string): string | null {
         --card: #ffffff;
       }
       * { box-sizing: border-box; margin: 0; }
+      .construction {
+        background: #4a3421;
+        color: #ffe9cf;
+        text-align: center;
+        padding: 0.8rem 1rem;
+        font-size: 1rem;
+        border-bottom: 3px solid #d9a76c;
+      }
       body {
         font-family: 'Segoe UI', system-ui, sans-serif;
         background: var(--bg);
@@ -104,6 +112,11 @@ function youtubeId(url: string): string | null {
     </style>
   </head>
   <body>
+    {settings.constructionNotice && (
+      <div class="construction">
+        <strong>{settings.constructionNotice}</strong>
+      </div>
+    )}
     <header id="accueil">
       <img class="logo" src={base + 'images/logo.png'} alt="Logo Madd'ifa Njalo" />
       <h1>{settings.heroTitle}</h1>
