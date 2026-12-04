@@ -9,6 +9,12 @@ function youtubeId(url: string): string | null {
   const m = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
   return m ? m[1] : null;
 }
+
+// QR codes Instagram (fournis par l'éleveur) : image + bouton en dessous
+const instaCards = [
+  { url: settings.instagram, qr: 'images/instagram-urus.png', name: 'Urus' },
+  { url: settings.instagram2, qr: 'images/instagram-athena.png', name: 'Athena' },
+].filter((c) => c.url);
 ---
 
 <!doctype html>
@@ -95,13 +101,23 @@ function youtubeId(url: string): string | null {
         text-align: center; color: var(--muted); font-style: italic;
         padding: 1.5rem; border: 1px dashed #d8cfc2; border-radius: 10px;
       }
-      .insta-list { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-      .insta-list a {
+      .insta-cards { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+      .insta-card {
+        background: var(--card); border-radius: 14px; overflow: hidden;
+        box-shadow: 0 3px 14px rgba(61, 50, 39, 0.10);
+        border: 4px solid #fdf9f4;
+        padding: 1rem; text-align: center;
+      }
+      .insta-card img {
+        display: block; width: 240px; max-width: 100%; border-radius: 10px; margin: 0 auto 0.9rem;
+      }
+      .insta-card .btn {
         display: inline-block; padding: 0.65rem 1.4rem; border-radius: 999px;
         background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
         color: #fff; text-decoration: none; font-weight: 600; font-size: 0.95rem;
       }
-      .insta-list a:hover { opacity: 0.9; }
+      .insta-card .btn:hover { opacity: 0.9; }
+      .insta-card .handle { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; }
       .contact { text-align: center; font-size: 1.05rem; color: var(--muted); }
       .contact a { color: var(--accent-dark); text-decoration: none; }
       .contact p { margin: 0.4rem 0; }
@@ -184,12 +200,17 @@ function youtubeId(url: string): string | null {
       )}
     </section>
 
-    {(settings.instagram || settings.instagram2) && (
+    {instaCards.length > 0 && (
       <section id="instagram">
         <h2>Instagram</h2>
-        <div class="insta-list">
-          {settings.instagram && <a href={settings.instagram} target="_blank" rel="noopener">@{settings.instagram.split('/').filter(Boolean).pop()}</a>}
-          {settings.instagram2 && <a href={settings.instagram2} target="_blank" rel="noopener">@{settings.instagram2.split('/').filter(Boolean).pop()}</a>}
+        <div class="insta-cards">
+          {instaCards.map((c) => (
+            <div class="insta-card">
+              <img src={base + c.qr} alt={'QR code Instagram ' + c.name} loading="lazy" />
+              <a class="btn" href={c.url} target="_blank" rel="noopener">Suivre @{c.url.split('/').filter(Boolean).pop()}</a>
+              <div class="handle">Instagram de {c.name}</div>
+            </div>
+          ))}
         </div>
       </section>
     )}
