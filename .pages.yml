@@ -18,13 +18,15 @@ content:
       - { name: description, label: Description (meta SEO), type: text }
       - { name: heroTitle, label: Grand titre (accueil), type: string }
       - { name: heroSubtitle, label: Phrase d'accroche (accueil), type: string }
+      - { name: motto, label: Devise (citation sous le titre), type: string }
       - { name: aboutTitle, label: Titre section « À propos », type: string }
       - { name: aboutText, label: Texte « À propos », type: text, description: "Présentez l'élevage, les races, la philosophie." }
       - { name: email, label: E-mail, type: string }
       - { name: phone, label: Téléphone, type: string }
       - { name: address, label: Adresse / localisation, type: string }
       - { name: facebook, label: Lien Facebook, type: string }
-      - { name: instagram, label: Lien Instagram, type: string }
+      - { name: instagram, label: Lien Instagram 1, type: string }
+      - { name: instagram2, label: Lien Instagram 2, type: string }
 
   - name: videos
     label: Vidéos YouTube
