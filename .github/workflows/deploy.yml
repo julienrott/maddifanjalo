@@ -32,10 +32,11 @@ jobs:
         run: npm ci
 
       # Repo de test (julienrott) -> Pages projet : base /maddifanjalo/
-      # Prod (org dédiée + domaine) : base /
+      # Prod (org dédiée) : variable repo BASE_PATH=/maddifanjalo/ tant que pas de
+      # domaine ; une fois maddifanjalo.fr attaché, supprimer la variable -> base /
       - name: Build
         env:
-          BASE_PATH: ${{ github.repository == 'julienrott/maddifanjalo' && '/maddifanjalo/' || '/' }}
+          BASE_PATH: ${{ vars.BASE_PATH || (github.repository == 'julienrott/maddifanjalo' && '/maddifanjalo/' || '/') }}
         run: npm run build
 
       - name: Upload artifact
