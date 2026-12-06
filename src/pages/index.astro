@@ -148,11 +148,18 @@ const ld = {
         header {
           background-color: #3e2715;
           background-image:
-            linear-gradient(180deg, #3e2715 0%, #52341d 60%, rgba(82, 52, 29, 0.98) 72%, rgba(82, 52, 29, 0) 85%, rgba(58, 47, 38, 0.35) 100%),
+            linear-gradient(
+              180deg,
+              #3e2715 0%,
+              #52341d 55%,
+              #52341d calc(100% - 180px),
+              rgba(82, 52, 29, 0) calc(100% - 95px),
+              rgba(58, 47, 38, 0.32) 100%
+            ),
             var(--hero-bg);
           background-size: 100% 100%, 100% auto;
           background-position: 0 0, center bottom;
-          padding: 1.8rem 1.25rem 8.5rem;
+          padding: 1.8rem 1.25rem 9.2rem;
         }
         .hero-inner {
           flex-direction: column;
