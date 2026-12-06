@@ -81,49 +81,96 @@ const ld = {
       header {
         background-color: #3a2f26;
         background-image:
-          linear-gradient(180deg, rgba(34, 22, 12, 0.30) 0%, rgba(34, 22, 12, 0.44) 72%, rgba(58, 47, 38, 0.82) 100%),
+          linear-gradient(90deg, rgba(34, 21, 10, 0.72) 0%, rgba(34, 21, 10, 0.44) 48%, rgba(34, 21, 10, 0.14) 100%),
+          linear-gradient(180deg, rgba(34, 21, 10, 0.18) 0%, rgba(58, 47, 38, 0.52) 100%),
           var(--hero-bg);
         background-size: cover;
-        background-position: center 45%;
+        background-position: center center;
         background-repeat: no-repeat;
         color: #fdf7ee;
+        padding: 3.5rem 2rem 4rem;
+      }
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        max-width: 1080px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2.5rem;
+      }
+      .hero-brand {
+        flex: 1 1 420px;
+        max-width: 520px;
         text-align: center;
-        padding: 4rem 1.5rem 5rem;
       }
       header .logo {
-        width: 150px; height: 150px; border-radius: 50%;
-        display: block; margin: 0 auto 1.4rem;
+        width: 140px; height: 140px; border-radius: 50%;
+        display: block; margin: 0 auto 1.2rem;
         background: #fdf9f4;
         border: 3px solid rgba(247, 239, 227, 0.85);
         box-shadow: 0 6px 24px rgba(20, 12, 6, 0.45);
       }
       header h1 {
         font-family: Georgia, 'Times New Roman', serif;
-        font-size: clamp(2.4rem, 7vw, 4rem);
+        font-size: clamp(2.2rem, 4.8vw, 3.6rem);
         letter-spacing: 0.12em; text-transform: uppercase;
         text-shadow: 0 2px 16px rgba(20, 12, 6, 0.72);
       }
       header .tagline {
-        margin-top: 0.4rem; font-size: 1.25rem; color: #f4d8ae;
+        margin-top: 0.4rem; font-size: 1.2rem; color: #f4d8ae;
         text-shadow: 0 1px 10px rgba(20, 12, 6, 0.75);
       }
       header .motto {
-        margin: 1.6rem auto 0; max-width: 560px;
-        font-style: italic; font-size: 1.08rem; color: #efe0c8;
+        margin: 1.3rem auto 0; max-width: 500px;
+        font-style: italic; font-size: 1.05rem; color: #efe0c8;
         text-shadow: 0 1px 10px rgba(20, 12, 6, 0.75);
+      }
+      .hero-duo {
+        flex: 0 0 auto;
+        width: clamp(230px, 25vw, 300px);
+        margin: 0;
+        border-radius: 165px 165px 18px 18px;
+        overflow: hidden;
+        border: 3px solid rgba(244, 216, 174, 0.85);
+        box-shadow: 0 14px 36px rgba(18, 10, 4, 0.55);
+        background: #3a2f26;
+      }
+      .hero-duo img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 600 / 623;
+        object-fit: cover;
       }
       @media (max-width: 768px) {
         header {
           background-color: #3e2715;
           background-image:
-            linear-gradient(180deg, #3e2715 0%, #52341d 58%, rgba(82, 52, 29, 0.98) 68.5%, rgba(82, 52, 29, 0) 80%, rgba(58, 47, 38, 0.32) 100%),
+            linear-gradient(180deg, #3e2715 0%, #52341d 60%, rgba(82, 52, 29, 0.98) 72%, rgba(82, 52, 29, 0) 85%, rgba(58, 47, 38, 0.35) 100%),
             var(--hero-bg);
           background-size: 100% 100%, 100% auto;
           background-position: 0 0, center bottom;
-          padding: 2.2rem 1.25rem 13.5rem;
+          padding: 1.8rem 1.25rem 8.5rem;
+        }
+        .hero-inner {
+          flex-direction: column;
+          gap: 1.3rem;
+        }
+        .hero-brand {
+          flex: none;
+          width: 100%;
         }
         header .logo {
-          width: 116px; height: 116px; margin-bottom: 1rem;
+          width: 108px; height: 108px; margin-bottom: 0.9rem;
+        }
+        header h1 {
+          font-size: clamp(2rem, 8.5vw, 2.7rem);
+        }
+        .hero-duo {
+          width: 200px;
+          border-radius: 110px 110px 14px 14px;
         }
       }
       nav {
@@ -190,10 +237,17 @@ const ld = {
       </div>
     )}
     <header id="accueil" style={`--hero-bg: url('${base}images/hero-bg.jpg')`}>
-      <img class="logo" src={base + 'images/logo.png'} alt="Logo Madd'ifa Njalo" />
-      <h1>{settings.heroTitle}</h1>
-      <p class="tagline">{settings.heroSubtitle}</p>
-      {settings.motto && <p class="motto">« {settings.motto} »</p>}
+      <div class="hero-inner">
+        <div class="hero-brand">
+          <img class="logo" src={base + 'images/logo.png'} alt="Logo Madd'ifa Njalo" />
+          <h1>{settings.heroTitle}</h1>
+          <p class="tagline">{settings.heroSubtitle}</p>
+          {settings.motto && <p class="motto">« {settings.motto} »</p>}
+        </div>
+        <figure class="hero-duo">
+          <img src={base + 'images/dogs-rock.jpg'} alt="Nos deux Rhodesian Ridgebacks sur un rocher" />
+        </figure>
+      </div>
     </header>
 
     <nav>
