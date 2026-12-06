@@ -81,10 +81,11 @@ const ld = {
       header {
         background-color: #3a2f26;
         background-image:
-          linear-gradient(180deg, rgba(34, 22, 12, 0.40) 0%, rgba(34, 22, 12, 0.54) 72%, rgba(58, 47, 38, 0.86) 100%),
+          linear-gradient(180deg, rgba(34, 22, 12, 0.30) 0%, rgba(34, 22, 12, 0.44) 72%, rgba(58, 47, 38, 0.82) 100%),
           var(--hero-bg);
         background-size: cover;
         background-position: center 45%;
+        background-repeat: no-repeat;
         color: #fdf7ee;
         text-align: center;
         padding: 4rem 1.5rem 5rem;
@@ -113,8 +114,16 @@ const ld = {
       }
       @media (max-width: 768px) {
         header {
-          background-position: 22% 45%;
-          padding: 3rem 1.25rem 4rem;
+          background-color: #6b4528;
+          background-image:
+            linear-gradient(180deg, rgba(58, 37, 20, 0.96) 0%, rgba(107, 69, 40, 0.92) 48%, rgba(107, 69, 40, 0) 68%, rgba(58, 47, 38, 0.35) 100%),
+            var(--hero-bg);
+          background-size: 100% 100%, 100% auto;
+          background-position: 0 0, center bottom;
+          padding: 2.2rem 1.25rem 13.5rem;
+        }
+        header .logo {
+          width: 116px; height: 116px; margin-bottom: 1rem;
         }
       }
       nav {
