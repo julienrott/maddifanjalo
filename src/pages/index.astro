@@ -282,7 +282,11 @@ const ld = {
           container-type: inline-size;
           min-height: 440px;
           background: linear-gradient(180deg, #865d35 0%, #ad7f4d 34%, #cfa16a 64%, #ddb27a 100%);
-          padding: clamp(0.95rem, 2.8vh, 1.8rem) 1rem 1.25rem;
+          padding: clamp(0.95rem, 2.8vh, 1.8rem) 1rem 57cqw;
+        }
+        .hero-inner,
+        .hero-brand {
+          height: 100%;
         }
         .hero-photo {
           top: auto;
@@ -304,14 +308,19 @@ const ld = {
         }
         .hero-copy {
           order: 1;
+          flex: 0 0 auto;
         }
         .hero-logo-wrap {
           order: 2;
-          margin-top: clamp(0.75rem, 2.5vh, 1.65rem);
+          flex: 1 1 auto;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-top: 0;
         }
         header .logo {
-          width: clamp(122px, 18vh, 158px);
-          height: clamp(122px, 18vh, 158px);
+          width: clamp(146px, 21.6vh, 190px);
+          height: clamp(146px, 21.6vh, 190px);
           margin: 0;
           border-radius: 0;
           background: transparent;
