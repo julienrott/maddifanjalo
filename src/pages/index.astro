@@ -175,6 +175,48 @@ const ld = {
         color: #f4e6d0;
         text-shadow: 0 1px 12px rgba(20, 12, 6, 0.9);
       }
+      @media (min-width: 769px) {
+        header {
+          min-height: 360px;
+          padding: clamp(1rem, 2.6vh, 1.9rem) 2rem 2rem;
+        }
+        header::after {
+          background:
+            linear-gradient(
+              180deg,
+              rgba(24, 14, 6, 0.62) 0%,
+              rgba(24, 14, 6, 0.28) 34%,
+              rgba(24, 14, 6, 0.06) 62%,
+              rgba(24, 14, 6, 0.34) 100%
+            ),
+            radial-gradient(
+              ellipse 46% 52% at 28% 28%,
+              rgba(20, 11, 4, 0.56) 0%,
+              rgba(20, 11, 4, 0.26) 55%,
+              rgba(20, 11, 4, 0) 100%
+            );
+        }
+        .hero-inner {
+          max-width: 1180px;
+          align-items: flex-start;
+        }
+        .hero-brand {
+          width: min(540px, 49%);
+          max-width: 540px;
+          margin-left: clamp(0px, 3vw, 48px);
+        }
+        header h1 {
+          font-size: clamp(1.85rem, 3.2vw, 2.95rem);
+          text-shadow: 0 2px 18px rgba(14, 8, 3, 0.92), 0 1px 4px rgba(14, 8, 3, 0.85);
+        }
+        header .tagline {
+          text-shadow: 0 2px 14px rgba(14, 8, 3, 0.95), 0 1px 4px rgba(14, 8, 3, 0.9);
+        }
+        header .motto {
+          max-width: 480px;
+          text-shadow: 0 2px 14px rgba(14, 8, 3, 0.96), 0 1px 4px rgba(14, 8, 3, 0.92);
+        }
+      }
       @media (max-width: 768px) {
         :root {
           --nav-h: 74px;
@@ -232,7 +274,7 @@ const ld = {
         background: #3a2f26; padding: 0.85rem 1rem;
         position: sticky; top: 0; z-index: 10;
       }
-      nav a { color: #f3ece2; text-decoration: none; font-size: 0.95rem; letter-spacing: 0.05em; }
+      nav a { color: #f3ece2; text-decoration: none; font-size: 0.95rem; letter-spacing: 0.05em; white-space: nowrap; }
       nav a:hover { color: #e0b18a; }
       section { max-width: 960px; margin: 0 auto; padding: 4rem 1.5rem; scroll-margin-top: 3.5rem; }
       h2 {
@@ -318,14 +360,23 @@ const ld = {
 
     <script is:inline>
       (() => {
+        const notice = document.querySelector('.construction');
+        const nav = document.querySelector('nav');
         const syncHeroHeight = () => {
-          const notice = document.querySelector('.construction');
-          const nav = document.querySelector('nav');
-          const offset = (notice ? notice.offsetHeight : 0) + (nav ? nav.offsetHeight : 0);
+          const offset = Math.ceil(
+            (notice ? notice.getBoundingClientRect().height : 0) +
+            (nav ? nav.getBoundingClientRect().height : 0)
+          );
           document.documentElement.style.setProperty('--hero-offset', offset + 'px');
         };
         syncHeroHeight();
         window.addEventListener('resize', syncHeroHeight, { passive: true });
+        window.addEventListener('load', syncHeroHeight, { passive: true });
+        if (typeof ResizeObserver !== 'undefined') {
+          const ro = new ResizeObserver(syncHeroHeight);
+          if (notice) ro.observe(notice);
+          if (nav) ro.observe(nav);
+        }
       })();
     </script>
 
