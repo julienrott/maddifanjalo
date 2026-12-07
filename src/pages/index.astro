@@ -183,69 +183,82 @@ const ld = {
         color: #f4e6d0;
         text-shadow: 0 1px 12px rgba(20, 12, 6, 0.9);
       }
+      .hero-logo-wrap {
+        display: block;
+        line-height: 0;
+      }
       @media (min-width: 769px) {
         header {
           min-height: 360px;
-          padding: clamp(1.3rem, 3.2vh, 2.4rem) clamp(1.5rem, 3.5vw, 3.2rem) 2rem;
+          padding: clamp(1.1rem, 2.8vh, 2.1rem) 1.5rem 2rem;
         }
         .hero-photo {
-          object-position: 50% 45%;
+          object-position: center 45%;
         }
         header::after {
           background:
             linear-gradient(
               180deg,
-              rgba(24, 14, 6, 0.42) 0%,
-              rgba(24, 14, 6, 0.14) 28%,
-              rgba(24, 14, 6, 0) 52%,
-              rgba(24, 14, 6, 0.22) 100%
+              rgba(24, 14, 6, 0.54) 0%,
+              rgba(24, 14, 6, 0.24) 30%,
+              rgba(24, 14, 6, 0.04) 58%,
+              rgba(24, 14, 6, 0.28) 100%
             ),
             radial-gradient(
-              ellipse 50% 38% at 22% 18%,
-              rgba(24, 14, 6, 0.3) 0%,
+              ellipse 52% 36% at 46% 18%,
+              rgba(24, 14, 6, 0.28) 0%,
               rgba(24, 14, 6, 0) 100%
             );
         }
         .hero-inner {
-          max-width: 1360px;
-          align-items: flex-start;
+          max-width: 1280px;
+          align-items: center;
         }
         .hero-brand {
           width: auto;
-          max-width: min(680px, 78%);
-          flex-direction: row;
+          max-width: min(760px, 92%);
+          flex-direction: column;
           align-items: center;
-          gap: clamp(1rem, 2vw, 1.5rem);
-          text-align: left;
-          margin-left: 0;
+          gap: 0;
+          text-align: center;
+          margin-right: 7%;
         }
         .hero-copy {
-          align-items: flex-start;
+          order: 1;
+          align-items: center;
+        }
+        .hero-logo-wrap {
+          order: 2;
+          margin-top: clamp(0.85rem, 2.2vh, 1.6rem);
         }
         header .logo {
-          width: clamp(86px, 11vh, 108px);
-          height: clamp(86px, 11vh, 108px);
+          width: clamp(148px, 24vh, 196px);
+          height: clamp(148px, 24vh, 196px);
           margin: 0;
-          flex-shrink: 0;
+          border-radius: 0;
+          background: transparent;
+          border: none;
+          box-shadow: none;
+          filter: drop-shadow(0 3px 12px rgba(18, 10, 4, 0.72)) drop-shadow(0 1px 3px rgba(18, 10, 4, 0.55));
         }
         header h1 {
-          font-size: clamp(1.8rem, 3.1vw, 2.85rem);
-          line-height: 1.08;
+          font-size: clamp(1.9rem, 3.4vw, 3rem);
+          line-height: 1.1;
           color: #ffffff;
-          text-shadow: 0 2px 16px rgba(18, 10, 4, 0.72), 0 1px 4px rgba(18, 10, 4, 0.65);
+          text-shadow: 0 2px 18px rgba(14, 8, 3, 0.88), 0 1px 4px rgba(14, 8, 3, 0.78);
         }
         header .tagline {
-          margin-top: 0.3rem;
-          font-size: clamp(0.98rem, 1.35vw, 1.15rem);
-          color: #fff4e0;
-          text-shadow: 0 2px 12px rgba(18, 10, 4, 0.78), 0 1px 3px rgba(18, 10, 4, 0.7);
+          margin-top: 0.35rem;
+          font-size: clamp(1rem, 1.45vw, 1.2rem);
+          color: #f8e2be;
+          text-shadow: 0 2px 14px rgba(14, 8, 3, 0.9), 0 1px 4px rgba(14, 8, 3, 0.82);
         }
         header .motto {
-          margin: 0.45rem 0 0;
-          max-width: 540px;
-          font-size: clamp(0.9rem, 1.15vw, 1.02rem);
+          margin: 0.5rem auto 0;
+          max-width: 680px;
+          font-size: clamp(0.92rem, 1.2vw, 1.05rem);
           color: #fdf5e8;
-          text-shadow: 0 2px 12px rgba(18, 10, 4, 0.8), 0 1px 3px rgba(18, 10, 4, 0.72);
+          text-shadow: 0 2px 14px rgba(14, 8, 3, 0.92), 0 1px 4px rgba(14, 8, 3, 0.84);
         }
       }
       @media (max-width: 768px) {
@@ -265,19 +278,20 @@ const ld = {
           padding: 0.9rem 1rem 1.25rem;
         }
         .hero-photo {
-          top: 0;
-          height: 100%;
-          object-position: 88% center;
+          top: 68px;
+          height: calc(100% - 68px);
+          object-position: 77% center;
         }
         header::after {
           background:
             linear-gradient(
               180deg,
-              rgba(42, 26, 14, 0.72) 0%,
-              rgba(42, 26, 14, 0.44) 32%,
-              rgba(42, 26, 14, 0.08) 54%,
-              rgba(28, 17, 8, 0.02) 80%,
-              rgba(28, 17, 8, 0.34) 100%
+              #3a2617 0px,
+              #462d1b 84px,
+              rgba(70, 45, 27, 0.52) 175px,
+              rgba(46, 29, 16, 0.08) 245px,
+              rgba(28, 17, 8, 0.04) 78%,
+              rgba(28, 17, 8, 0.36) 100%
             );
         }
         header .logo {
@@ -365,13 +379,16 @@ const ld = {
     <header id="accueil">
       <img
         class="hero-photo"
-        src={base + 'images/hero-bg-etendu.jpg'}
+        src={base + 'images/hero-bg.jpg'}
         alt="Nos deux Rhodesian Ridgebacks sur un rocher dans la savane au coucher du soleil"
         fetchpriority="high"
       />
       <div class="hero-inner">
         <div class="hero-brand">
-          <img class="logo" src={base + 'images/logo.png'} alt="Logo Madd'ifa Njalo" />
+          <picture class="hero-logo-wrap">
+            <source media="(min-width: 769px)" srcset={base + 'images/logo-transparent.png'} />
+            <img class="logo" src={base + 'images/logo.png'} alt="Logo Madd'ifa Njalo" />
+          </picture>
           <div class="hero-copy">
             <h1>{settings.heroTitle}</h1>
             <p class="tagline">{settings.heroSubtitle}</p>
