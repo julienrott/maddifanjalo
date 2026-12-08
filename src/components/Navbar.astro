@@ -1,0 +1,450 @@
+---
+import { DOG_CATEGORIES, LITTERS, getDogsByCategory } from '../data/dogs.js';
+
+const groupedDogs = DOG_CATEGORIES.map((category) => ({
+  ...category,
+  dogs: getDogsByCategory(category.id),
+}));
+---
+
+<nav class="site-nav" aria-label="Navigation principale">
+  <div class="site-nav-bar">
+    <a class="nav-link" href="#accueil">Accueil</a>
+    <a class="nav-link" href="#a-propos">À propos</a>
+
+    <div class="nav-dropdown" data-dropdown>
+      <button
+        type="button"
+        class="nav-link nav-trigger"
+        aria-expanded="false"
+        aria-haspopup="true"
+      >
+        <span>Nos Chiens</span>
+        <svg class="nav-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+          <path d="M2.25 4.25 6 8l3.75-3.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <div class="nav-menu nav-menu--dogs" role="menu">
+        <a class="nav-menu-all" href="#nos-chiens" role="menuitem">Tous nos chiens</a>
+        <div class="nav-menu-groups">
+          {groupedDogs.map((group) => (
+            <div class="nav-menu-group">
+              <a class="nav-group-title" href={`#${group.anchor}`} role="menuitem">
+                {group.label}
+              </a>
+              <ul class="nav-group-list">
+                {group.dogs.map((dog) => (
+                  <li>
+                    <a class="nav-sublink" href={`#chien-${dog.slug}`} role="menuitem">
+                      <span class="nav-sublink-name">
+                        {dog.name}
+                        <span class="nav-sex" aria-hidden="true">{dog.sexSymbol}</span>
+                      </span>
+                      <span class="nav-sublink-meta">
+                        {dog.inMemory ? dog.role : `Né${dog.sex === 'female' ? 'e' : ''} le ${dog.birthDateDisplay}`}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-dropdown" data-dropdown>
+      <button
+        type="button"
+        class="nav-link nav-trigger"
+        aria-expanded="false"
+        aria-haspopup="true"
+      >
+        <span>Chiots / Portées</span>
+        <svg class="nav-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+          <path d="M2.25 4.25 6 8l3.75-3.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <div class="nav-menu nav-menu--litters" role="menu">
+        <a class="nav-menu-all" href="#portees" role="menuitem">Chiots &amp; Portées</a>
+        <ul class="nav-group-list">
+          {LITTERS.map((litter) => (
+            <li>
+              <a class="nav-sublink" href={`#${litter.anchor}`} role="menuitem">
+                <span class="nav-sublink-row">
+                  <span class="nav-sublink-name">{litter.label}</span>
+                  <span class="nav-pill">{litter.statusLabel}</span>
+                </span>
+                <span class="nav-sublink-meta">{litter.summary}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <a class="nav-link" href="#vie-quotidienne">Vie quotidienne</a>
+    <a class="nav-link" href="#instagram">Instagram</a>
+    <a class="nav-link" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<style is:global>
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    width: 100%;
+    background: rgba(252, 251, 249, 0.84);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-top: 1px solid rgba(255, 255, 255, 0.65);
+    border-bottom: 1px solid rgba(35, 31, 30, 0.10);
+    box-shadow: 0 6px 24px rgba(35, 31, 30, 0.08);
+    transition: background-color 0.22s ease, box-shadow 0.22s ease;
+  }
+  .site-nav.is-stuck {
+    background: rgba(252, 251, 249, 0.90);
+    box-shadow: 0 10px 30px rgba(35, 31, 30, 0.11);
+  }
+
+  .site-nav-bar {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0.72rem 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    padding: 0.28rem 0.42rem;
+    border-radius: 8px;
+    color: var(--text);
+    text-decoration: none;
+    font-family: var(--font-sans);
+    font-size: 0.91rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    transition: color 0.18s ease, background-color 0.18s ease;
+  }
+  .nav-link:hover,
+  .nav-link:focus-visible,
+  .nav-dropdown.is-open > .nav-trigger {
+    color: var(--accent);
+    background: rgba(184, 93, 59, 0.08);
+    outline: none;
+  }
+
+  .nav-caret {
+    transition: transform 0.2s ease;
+    opacity: 0.75;
+  }
+  .nav-dropdown.is-open .nav-caret {
+    transform: rotate(180deg);
+    opacity: 1;
+  }
+
+  .nav-dropdown {
+    position: relative;
+  }
+
+  /* Pont invisible pour éviter la fermeture au survol entre le bouton et le menu */
+  .nav-dropdown::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 14px;
+    top: 100%;
+    display: none;
+  }
+  .nav-dropdown.open-up::after {
+    top: auto;
+    bottom: 100%;
+  }
+  .nav-dropdown.is-open::after {
+    display: block;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    min-width: 280px;
+    padding: 0.9rem;
+    border-radius: 16px;
+    background: rgba(252, 251, 249, 0.96);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(35, 31, 30, 0.11);
+    box-shadow: 0 18px 44px rgba(35, 31, 30, 0.16);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+    z-index: 80;
+    text-align: left;
+  }
+
+  .nav-menu--dogs {
+    min-width: 320px;
+  }
+  .nav-menu--litters {
+    min-width: 290px;
+  }
+
+  .nav-dropdown.open-up .nav-menu {
+    top: auto;
+    bottom: calc(100% + 10px);
+    transform: translateX(-50%) translateY(-6px);
+  }
+
+  .nav-dropdown.is-open .nav-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .nav-menu-all {
+    display: block;
+    padding: 0.35rem 0.55rem 0.65rem;
+    margin-bottom: 0.55rem;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .nav-menu-all:hover {
+    color: var(--accent-dark);
+  }
+
+  .nav-menu-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .nav-group-title {
+    display: inline-block;
+    padding: 0 0.55rem;
+    margin-bottom: 0.2rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--olive);
+    text-decoration: none;
+  }
+  .nav-group-title:hover {
+    color: var(--accent);
+  }
+
+  .nav-group-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .nav-sublink {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    padding: 0.45rem 0.55rem;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text);
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+  .nav-sublink:hover,
+  .nav-sublink:focus-visible {
+    background: var(--bg-alt);
+    color: var(--accent-dark);
+    outline: none;
+  }
+
+  .nav-sublink-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .nav-sublink-name {
+    font-size: 0.89rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .nav-sex {
+    margin-left: 0.32rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .nav-sublink-meta {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+  .nav-pill {
+    display: inline-block;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: var(--olive-soft);
+    color: var(--olive);
+    white-space: nowrap;
+  }
+
+  /* Smartphone portrait : 2 rangées compactes équilibrées et menus centrés sans débordement */
+  @media (max-width: 768px) {
+    .site-nav-bar {
+      padding: 0.44rem 0.35rem;
+      gap: 0.16rem 0.34rem;
+    }
+    .nav-link {
+      font-size: 0.74rem;
+      padding: 0.2rem 0.24rem;
+      gap: 0.2rem;
+      letter-spacing: 0.005em;
+    }
+    .nav-caret {
+      width: 9px;
+      height: 9px;
+    }
+    .nav-dropdown {
+      position: static;
+    }
+    .nav-menu,
+    .nav-menu--dogs,
+    .nav-menu--litters {
+      left: 50%;
+      width: min(336px, calc(100vw - 1.25rem));
+      min-width: 0;
+      max-height: min(65vh, 420px);
+      overflow-y: auto;
+    }
+  }
+
+  /* Smartphone paysage : 1 ligne compacte pour préserver 100 % du cadrage hero validé */
+  @media (orientation: landscape) and (max-height: 540px) {
+    .site-nav-bar {
+      padding: 0.28rem 0.65rem;
+      gap: 0.2rem 0.65rem;
+    }
+    .nav-link {
+      font-size: 0.74rem;
+      padding: 0.16rem 0.26rem;
+    }
+    .nav-menu,
+    .nav-menu--dogs,
+    .nav-menu--litters {
+      max-height: min(72vh, 220px);
+      overflow-y: auto;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const nav = document.querySelector('.site-nav');
+    if (!nav) return;
+
+    const dropdowns = Array.from(nav.querySelectorAll('[data-dropdown]'));
+    const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    const updateDirection = (dd) => {
+      const rect = nav.getBoundingClientRect();
+      // Si la barre est dans la moitié inférieure de l'écran (ex. bas du hero à y=0),
+      // le menu déroulant s'ouvre vers le haut pour rester 100 % visible.
+      dd.classList.toggle('open-up', rect.top > window.innerHeight * 0.48);
+    };
+
+    const closeAll = (except = null) => {
+      dropdowns.forEach((dd) => {
+        if (dd === except) return;
+        dd.classList.remove('is-open', 'is-pinned');
+        const btn = dd.querySelector('.nav-trigger');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
+    };
+
+    const openDropdown = (dd, pin = false) => {
+      closeAll(dd);
+      updateDirection(dd);
+      dd.classList.add('is-open');
+      if (pin) dd.classList.add('is-pinned');
+      const btn = dd.querySelector('.nav-trigger');
+      if (btn) btn.setAttribute('aria-expanded', 'true');
+    };
+
+    dropdowns.forEach((dd) => {
+      const btn = dd.querySelector('.nav-trigger');
+      if (!btn) return;
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = dd.classList.contains('is-open');
+        const isPinned = dd.classList.contains('is-pinned');
+        if (isOpen && isPinned) {
+          closeAll();
+        } else {
+          // Si ouvert uniquement par survol, le clic l'épingle au lieu de le refermer
+          openDropdown(dd, true);
+        }
+      });
+
+      if (canHover) {
+        dd.addEventListener('mouseenter', () => {
+          if (!dd.classList.contains('is-open')) openDropdown(dd, false);
+        });
+        dd.addEventListener('mouseleave', () => {
+          if (!dd.classList.contains('is-pinned')) closeAll();
+        });
+      }
+
+      dd.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => closeAll());
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!nav.contains(e.target)) closeAll();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAll();
+    });
+
+    const syncStickyState = () => {
+      const rect = nav.getBoundingClientRect();
+      nav.classList.toggle('is-stuck', rect.top <= 1);
+    };
+    syncStickyState();
+    window.addEventListener('scroll', syncStickyState, { passive: true });
+    window.addEventListener('resize', () => {
+      syncStickyState();
+      dropdowns.forEach((dd) => {
+        if (dd.classList.contains('is-open')) updateDirection(dd);
+      });
+    }, { passive: true });
+  })();
+</script>

@@ -1,7 +1,10 @@
 ---
+import '../styles/theme.css';
+import Navbar from '../components/Navbar.astro';
 import settings from '../data/settings.json';
 import videos from '../data/videos.json';
 import photos from '../data/photos.json';
+import { DOG_CATEGORIES, LITTERS, getDogsByCategory } from '../data/dogs.js';
 
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 
@@ -15,6 +18,18 @@ const instaCards = [
   { url: settings.instagram, qr: 'images/instagram-urus.png', name: 'Urus' },
   { url: settings.instagram2, qr: 'images/instagram-athena.png', name: 'Athena' },
 ].filter((c) => c.url);
+
+// Découpage propre des paragraphes "À propos"
+const aboutParagraphs = (settings.aboutText || '')
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean);
+
+// Groupes de chiens alimentés dynamiquement par src/data/dogs.js
+const dogGroups = DOG_CATEGORIES.map((category) => ({
+  ...category,
+  dogs: getDogsByCategory(category.id),
+}));
 
 // URL canonique en prod (le domaine custom) — utilisée pour OG / JSON-LD / sitemap
 const siteUrl = 'https://maddifanjalo.fr';
@@ -45,6 +60,12 @@ const ld = {
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={siteUrl + '/'} />
     <link rel="icon" type="image/png" href={base + 'images/logo.png'} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={settings.title} />
     <meta property="og:title" content={settings.title + ' — ' + settings.tagline} />
@@ -55,35 +76,9 @@ const ld = {
     <meta name="twitter:card" content="summary" />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
     <style>
-      :root {
-        --bg: #f7efe3;
-        --text: #3a2f26;
-        --muted: #7a6a58;
-        --accent: #b0734a;
-        --accent-dark: #8a5738;
-        --card: #ffffff;
-        --nav-h: 52px;
-        --notice-h: 0px;
-      }
-      body:has(.construction) {
-        --notice-h: 50px;
-      }
-      * { box-sizing: border-box; margin: 0; }
-      .construction {
-        background: #4a3421;
-        color: #ffe9cf;
-        text-align: center;
-        padding: 0.7rem 1rem;
-        font-size: 0.96rem;
-        line-height: 1.4;
-        border-bottom: 3px solid #d9a76c;
-      }
-      body {
-        font-family: 'Segoe UI', system-ui, sans-serif;
-        background: var(--bg);
-        color: var(--text);
-        line-height: 1.6;
-      }
+      /* =====================================================================
+         HERO — Cadrages validés sur Ordinateur, Smartphone Portrait & Paysage
+         ===================================================================== */
       header {
         position: relative;
         overflow: hidden;
@@ -187,6 +182,8 @@ const ld = {
         display: block;
         line-height: 0;
       }
+
+      /* Ordinateur */
       @media (min-width: 769px) {
         header {
           min-height: 360px;
@@ -266,17 +263,19 @@ const ld = {
           text-shadow: 0 2px 14px rgba(14, 8, 3, 0.92), 0 1px 4px rgba(14, 8, 3, 0.84);
         }
       }
+
+      /* Smartphone portrait */
       @media (max-width: 768px) {
         :root {
-          --nav-h: 74px;
+          --nav-h: 72px;
         }
         body:has(.construction) {
-          --notice-h: 62px;
+          --notice-h: 56px;
         }
-        .construction {
-          padding: 0.55rem 0.85rem;
-          font-size: 0.88rem;
-          line-height: 1.35;
+        :global(.construction) {
+          padding: 0.48rem 0.8rem;
+          font-size: 0.84rem;
+          line-height: 1.32;
         }
         header {
           container-type: inline-size;
@@ -350,19 +349,14 @@ const ld = {
           text-shadow: 0 2px 12px rgba(52, 29, 10, 0.78), 0 1px 3px rgba(52, 29, 10, 0.68);
         }
       }
-      nav {
-        display: flex; gap: 0.65rem 1.4rem; justify-content: center; flex-wrap: wrap;
-        background: #3a2f26; padding: 0.85rem 1rem;
-        position: sticky; top: 0; z-index: 10;
-      }
-      nav a { color: #f3ece2; text-decoration: none; font-size: 0.95rem; letter-spacing: 0.05em; white-space: nowrap; }
-      nav a:hover { color: #e0b18a; }
+
+      /* Smartphone paysage */
       @media (orientation: landscape) and (max-height: 540px) {
-        .construction {
-          padding: 0.2rem 0.7rem;
-          font-size: 0.72rem;
+        :global(.construction) {
+          padding: 0.18rem 0.7rem;
+          font-size: 0.7rem;
           line-height: 1.2;
-          border-bottom-width: 2px;
+          border-bottom-width: 1px;
         }
         header {
           container-type: normal;
@@ -458,61 +452,6 @@ const ld = {
           color: #fdf5e8;
           text-shadow: 0 2px 12px rgba(14, 8, 3, 0.94), 0 1px 3px rgba(14, 8, 3, 0.86);
         }
-        nav {
-          padding: 0.36rem 0.75rem;
-          gap: 0.3rem 1.05rem;
-        }
-        nav a {
-          font-size: 0.8rem;
-        }
-      }
-      section { max-width: 960px; margin: 0 auto; padding: 4rem 1.5rem; scroll-margin-top: 3.5rem; }
-      h2 {
-        font-family: Georgia, serif;
-        font-size: 1.9rem; text-align: center; margin-bottom: 2rem;
-        color: var(--accent-dark); letter-spacing: 0.05em;
-      }
-      .about p { max-width: 640px; margin: 0 auto; text-align: center; font-size: 1.05rem; color: var(--muted); }
-      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.2rem; }
-      .card {
-        background: var(--card); border-radius: 14px; overflow: hidden;
-        box-shadow: 0 3px 14px rgba(61, 50, 39, 0.10);
-        border: 4px solid #fdf9f4;
-      }
-      .card img { display: block; width: 100%; aspect-ratio: 1 / 1; border: 0; object-fit: cover; object-position: center top; }
-      .card iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
-      .card video { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 0; background: #2d2a26; }
-      .card .card-body { padding: 0.85rem 1rem 1rem; }
-      .card h3 { font-size: 1rem; margin-bottom: 0.25rem; color: var(--text); }
-      .card p { font-size: 0.88rem; color: var(--muted); }
-      .empty {
-        text-align: center; color: var(--muted); font-style: italic;
-        padding: 1.5rem; border: 1px dashed #d8cfc2; border-radius: 10px;
-      }
-      .insta-cards { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
-      .insta-card {
-        background: var(--card); border-radius: 14px; overflow: hidden;
-        box-shadow: 0 3px 14px rgba(61, 50, 39, 0.10);
-        border: 4px solid #fdf9f4;
-        padding: 1rem; text-align: center;
-      }
-      .insta-card img {
-        display: block; width: 240px; max-width: 100%; border-radius: 10px; margin: 0 auto 0.9rem;
-      }
-      .insta-card .btn {
-        display: inline-block; max-width: 100%; padding: 0.65rem 1.4rem; border-radius: 999px;
-        background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-        color: #fff; text-decoration: none; font-weight: 600; font-size: 0.95rem;
-        overflow-wrap: anywhere; box-sizing: border-box;
-      }
-      .insta-card .btn:hover { opacity: 0.9; }
-      .insta-card .handle { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; overflow-wrap: anywhere; }
-      .contact { text-align: center; font-size: 1.05rem; color: var(--muted); }
-      .contact a { color: var(--accent-dark); text-decoration: none; }
-      .contact p { margin: 0.4rem 0; }
-      footer {
-        text-align: center; padding: 2rem; font-size: 0.85rem; color: var(--muted);
-        border-top: 1px solid #e8dcc8;
       }
     </style>
   </head>
@@ -543,14 +482,7 @@ const ld = {
       </div>
     </header>
 
-    <nav>
-      <a href="#accueil">Accueil</a>
-      <a href="#a-propos">À propos</a>
-      <a href="#photos">Photos</a>
-      <a href="#videos">Vidéos</a>
-      <a href="#instagram">Instagram</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <Navbar />
 
     <script is:inline>
       (() => {
@@ -574,93 +506,182 @@ const ld = {
       })();
     </script>
 
-    <section id="a-propos" class="about">
-      <h2>{settings.aboutTitle}</h2>
-      <p>{settings.aboutText}</p>
-    </section>
-
-    <section id="photos">
-      <h2>Photos</h2>
-      {photos.items.length === 0 && (
-        <div class="empty">Photos à venir — ajoutez-les depuis l'interface d'administration.</div>
-      )}
-      {photos.items.length > 0 && (
-        <div class="grid">
-          {photos.items.map((p) => (
-            <div class="card">
-              <img src={base + 'images/photos/' + p.image} alt={p.title} loading="lazy" />
-              <div class="card-body"><h3>{p.title}</h3></div>
-            </div>
-          ))}
+    <main>
+      <section id="a-propos" class="band band--alabaster">
+        <div class="band-inner">
+          <div class="section-header">
+            <span class="eyebrow">Histoire &amp; philosophie</span>
+            <h2>{settings.aboutTitle}</h2>
+          </div>
+          <div class="about-prose">
+            {aboutParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
         </div>
-      )}
-    </section>
+      </section>
 
-    <section id="videos">
-      <h2>Vidéos</h2>
-      {videos.items.length === 0 && (
-        <div class="empty">Aucune vidéo pour le moment.</div>
-      )}
-      {videos.items.length > 0 && (
-        <div class="grid">
-          {videos.items.map((v) => {
-            const id = v.url ? youtubeId(v.url) : null;
-            if (id) return (
-              <div class="card">
-                <iframe
-                  src={'https://www.youtube.com/embed/' + id}
-                  title={v.title}
-                  allow="accelerometer; encrypted-media; picture-in-picture"
-                  allowfullscreen
-                  loading="lazy"
-                ></iframe>
-                <div class="card-body">
-                  <h3>{v.title}</h3>
-                  {v.description && <p>{v.description}</p>}
-                </div>
-              </div>
-            );
-            if (v.file) return (
-              <div class="card">
-                <video controls preload="metadata" poster={base + 'videos/' + v.poster} src={base + 'videos/' + v.file}></video>
-                <div class="card-body">
-                  <h3>{v.title}</h3>
-                  {v.description && <p>{v.description}</p>}
-                </div>
-              </div>
-            );
-            return null;
-          })}
-        </div>
-      )}
-    </section>
+      <section id="nos-chiens" class="band band--sand">
+        <div class="band-inner">
+          <div class="section-header">
+            <span class="eyebrow">La famille Rhodesian Ridgeback</span>
+            <h2>Nos Chiens</h2>
+            <p class="section-lead">
+              Découvrez nos compagnons, organisés par lignée. Leurs fiches complètes, bilans de santé, pedigrees et galeries photos arriveront prochainement.
+            </p>
+          </div>
 
-    {instaCards.length > 0 && (
-      <section id="instagram">
-        <h2>Instagram</h2>
-        <div class="insta-cards">
-          {instaCards.map((c) => (
-            <div class="insta-card">
-              <img src={base + c.qr} alt={'QR code Instagram ' + c.name} loading="lazy" />
-              <a class="btn" href={c.url} target="_blank" rel="noopener">Suivre @{c.url.split('/').filter(Boolean).pop()}</a>
-              <div class="handle">Instagram de {c.name}</div>
+          {dogGroups.map((group) => (
+            <div id={group.anchor} class="dog-category-group">
+              <div class="dog-category-heading">
+                <h3>{group.label}</h3>
+                <span class="badge badge--olive">{group.dogs.length}</span>
+              </div>
+              <div class="dogs-grid">
+                {group.dogs.map((dog) => (
+                  <article id={`chien-${dog.slug}`} class:list={['dog-card', dog.inMemory && 'dog-card--memory']}>
+                    <div class="dog-card-top">
+                      <span class:list={['badge', dog.inMemory ? 'badge--olive' : 'badge--terracotta']}>
+                        {dog.role} {dog.sexSymbol}
+                      </span>
+                      <span class="dog-card-meta">
+                        Né{dog.sex === 'female' ? 'e' : ''} le {dog.birthDateDisplay}
+                      </span>
+                    </div>
+                    <h4>{dog.name}</h4>
+                    {dog.bio && <p class="dog-card-bio">{dog.bio}</p>}
+                    <p class="dog-card-note">
+                      Fiche complète, santé, pedigree &amp; galerie en préparation
+                    </p>
+                  </article>
+                ))}
+              </div>
             </div>
           ))}
         </div>
       </section>
-    )}
 
-    <section id="contact">
-      <h2>Contactez-nous</h2>
-      <div class="contact">
-        <p><a href={'mailto:' + settings.email}>{settings.email}</a></p>
-        <p>{settings.phone}</p>
-        {settings.address && <p>{settings.address}</p>}
-      </div>
-    </section>
+      <section id="portees" class="band band--alabaster">
+        <div class="band-inner">
+          <div class="section-header">
+            <span class="eyebrow">L'avenir de l'élevage</span>
+            <h2>Chiots / Portées</h2>
+          </div>
+          {LITTERS.map((litter) => (
+            <div id={litter.anchor} class="litter-card">
+              <span class="badge badge--olive">{litter.statusLabel}</span>
+              <h3>{litter.label}</h3>
+              <p>{litter.summary}</p>
+              <a class="btn-primary" href="#contact">Nous contacter pour en discuter</a>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="vie-quotidienne" class="band band--sand">
+        <div class="band-inner">
+          <div class="section-header">
+            <span class="eyebrow">Moments de vie &amp; partage</span>
+            <h2>Vie quotidienne</h2>
+          </div>
+
+          <div id="photos">
+            <h3 class="subsection-title">Photos</h3>
+            {photos.items.length === 0 && (
+              <div class="empty">Photos à venir — ajoutez-les depuis l'interface d'administration.</div>
+            )}
+            {photos.items.length > 0 && (
+              <div class="grid">
+                {photos.items.map((p) => (
+                  <div class="card">
+                    <img src={base + 'images/photos/' + p.image} alt={p.title} loading="lazy" />
+                    <div class="card-body"><h3>{p.title}</h3></div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div id="videos">
+            <h3 class="subsection-title">Vidéos</h3>
+            {videos.items.length === 0 && (
+              <div class="empty">Aucune vidéo pour le moment.</div>
+            )}
+            {videos.items.length > 0 && (
+              <div class="grid">
+                {videos.items.map((v) => {
+                  const id = v.url ? youtubeId(v.url) : null;
+                  if (id) return (
+                    <div class="card">
+                      <iframe
+                        src={'https://www.youtube.com/embed/' + id}
+                        title={v.title}
+                        allow="accelerometer; encrypted-media; picture-in-picture"
+                        allowfullscreen
+                        loading="lazy"
+                      ></iframe>
+                      <div class="card-body">
+                        <h3>{v.title}</h3>
+                        {v.description && <p>{v.description}</p>}
+                      </div>
+                    </div>
+                  );
+                  if (v.file) return (
+                    <div class="card">
+                      <video controls preload="metadata" poster={base + 'videos/' + v.poster} src={base + 'videos/' + v.file}></video>
+                      <div class="card-body">
+                        <h3>{v.title}</h3>
+                        {v.description && <p>{v.description}</p>}
+                      </div>
+                    </div>
+                  );
+                  return null;
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {instaCards.length > 0 && (
+        <section id="instagram" class="band band--alabaster">
+          <div class="band-inner">
+            <div class="section-header">
+              <span class="eyebrow">Suivez nos aventures</span>
+              <h2>Instagram</h2>
+            </div>
+            <div class="insta-cards">
+              {instaCards.map((c) => (
+                <div class="insta-card">
+                  <img src={base + c.qr} alt={'QR code Instagram ' + c.name} loading="lazy" />
+                  <a class="btn" href={c.url} target="_blank" rel="noopener">Suivre @{c.url.split('/').filter(Boolean).pop()}</a>
+                  <div class="handle">Instagram de {c.name}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section id="contact" class="band band--sand">
+        <div class="band-inner">
+          <div class="section-header">
+            <span class="eyebrow">Échanger autour de votre projet</span>
+            <h2>Contactez-nous</h2>
+          </div>
+          <div class="contact-card">
+            <p><a href={'mailto:' + settings.email}>{settings.email}</a></p>
+            <p>{settings.phone}</p>
+            {settings.address && (
+              <div class="contact-location">
+                <span class="badge badge--olive">{settings.address}</span>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    </main>
 
     <footer>
-      © {new Date().getFullYear()} {settings.title} — Élevage de Rhodesian Ridgeback
+      © {new Date().getFullYear()} {settings.title} — Élevage familial de Rhodesian Ridgeback
     </footer>
   </body>
 </html>

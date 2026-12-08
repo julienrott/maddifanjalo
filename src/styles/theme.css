@@ -1,0 +1,470 @@
+/* ==========================================================================
+   Charte graphique « Savane Lumineuse » — Madd'ifa Njalo
+   Palette contemporaine, lumineuse et chaleureuse
+   ========================================================================== */
+
+:root {
+  /* Palette officielle Savane Lumineuse */
+  --bg: #FCFBF9;               /* Albâtre pur — fond principal */
+  --bg-alt: #F3EDE4;           /* Sable clair — cartes & alternance de blocs */
+  --text: #231F1E;             /* Charbon chaud — texte principal */
+  --muted: #5F5752;            /* Taupe chaud — texte secondaire lisible */
+  --accent: #B85D3B;           /* Terracotta / froment cuivré — couleur signature */
+  --accent-dark: #94472A;      /* Terracotta profond (hover / emphase) */
+  --accent-soft: #F8EDE7;      /* Voile terracotta très doux */
+  --olive: #4E6151;            /* Vert olive — accent secondaire de fraîcheur */
+  --olive-soft: #EBF1EC;       /* Voile vert olive doux (badges, repères) */
+  --card: #FFFFFF;             /* Blanc pur pour cartes sur sable */
+  --border: rgba(35, 31, 30, 0.10);
+  --border-strong: rgba(35, 31, 30, 0.16);
+  --shadow-soft: 0 8px 28px rgba(35, 31, 30, 0.06);
+  --shadow-card: 0 10px 30px rgba(35, 31, 30, 0.07);
+
+  /* Typographie */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Repères dynamiques Hero / Nav */
+  --nav-h: 54px;
+  --notice-h: 0px;
+}
+
+body:has(.construction) {
+  --notice-h: 46px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Bandeau d'information discret harmonisé Savane Lumineuse */
+.construction {
+  background: var(--bg-alt);
+  color: var(--text);
+  text-align: center;
+  padding: 0.58rem 1rem;
+  font-size: 0.88rem;
+  line-height: 1.38;
+  border-bottom: 2px solid rgba(184, 93, 59, 0.38);
+  letter-spacing: 0.01em;
+}
+.construction strong {
+  font-weight: 600;
+}
+
+/* Bandes éditoriales alternées (albâtre pur #FCFBF9 / sable clair #F3EDE4) */
+.band {
+  width: 100%;
+  scroll-margin-top: 4.5rem;
+}
+.band--alabaster {
+  background: var(--bg);
+}
+.band--sand {
+  background: var(--bg-alt);
+}
+
+.band-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(3.5rem, 7vw, 5.5rem) 1.5rem;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 2.6rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-bottom: 0.65rem;
+}
+.eyebrow::before,
+.eyebrow::after {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: rgba(78, 97, 81, 0.42);
+}
+
+.band h2 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.section-lead {
+  font-size: 1.02rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.subsection-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  color: var(--text);
+  margin: 2.8rem 0 1.25rem;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+.subsection-title:first-of-type {
+  margin-top: 0;
+}
+
+/* Badges (accent vert olive & terracotta) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.24rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+.badge--olive {
+  background: var(--olive-soft);
+  color: var(--olive);
+  border: 1px solid rgba(78, 97, 81, 0.22);
+}
+.badge--terracotta {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  border: 1px solid rgba(184, 93, 59, 0.24);
+}
+
+/* Boutons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.55rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 6px 18px rgba(184, 93, 59, 0.22);
+}
+.btn-primary:hover {
+  background: var(--accent-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(148, 71, 42, 0.28);
+}
+
+/* Section À propos */
+.about-prose {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  font-size: 1.03rem;
+  line-height: 1.78;
+  color: var(--muted);
+}
+.about-prose p:first-child {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--text);
+  text-align: center;
+  margin-bottom: 0.25rem;
+}
+
+/* Section Nos Chiens (aperçu structuré Étape 1 depuis src/data/dogs.js) */
+.dog-category-group {
+  scroll-margin-top: 5rem;
+}
+.dog-category-group + .dog-category-group {
+  margin-top: 2.6rem;
+}
+.dog-category-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+.dog-category-heading h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.65rem;
+  color: var(--text);
+}
+
+.dogs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 340px));
+  justify-content: center;
+  gap: 1.4rem;
+}
+
+.dog-card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 1.5rem 1.45rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  scroll-margin-top: 5.2rem;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.dog-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(35, 31, 30, 0.09);
+  border-color: rgba(184, 93, 59, 0.28);
+}
+.dog-card--memory {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF6F0 100%);
+  border-color: rgba(78, 97, 81, 0.22);
+}
+.dog-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.dog-card h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  color: var(--text);
+}
+.dog-card-meta {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.dog-card-bio {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.58;
+}
+.dog-card-note {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--olive);
+  font-weight: 500;
+}
+
+/* Section Chiots / Portées */
+.litter-card {
+  max-width: 680px;
+  margin: 0 auto;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 2rem 1.75rem;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  scroll-margin-top: 5.2rem;
+}
+.litter-card h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.75rem;
+  color: var(--text);
+  margin: 0.75rem 0 0.55rem;
+}
+.litter-card p {
+  color: var(--muted);
+  font-size: 0.98rem;
+  max-width: 520px;
+  margin: 0 auto 1.35rem;
+}
+
+/* Grilles & cartes médias (Vie quotidienne : photos & vidéos) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.35rem;
+}
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(35, 31, 30, 0.10);
+}
+.card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 0;
+  object-fit: cover;
+  object-position: center top;
+}
+.card iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+.card video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 0;
+  background: #231F1E;
+}
+.card .card-body {
+  padding: 1rem 1.15rem 1.15rem;
+}
+.card h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.22rem;
+  margin-bottom: 0.25rem;
+  color: var(--text);
+}
+.card p {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  font-style: italic;
+  padding: 1.75rem;
+  background: var(--card);
+  border: 1px dashed rgba(35, 31, 30, 0.2);
+  border-radius: 14px;
+}
+
+/* Instagram */
+.insta-cards {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.insta-card {
+  background: var(--card);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border);
+  padding: 1.25rem;
+  text-align: center;
+  width: min(290px, 100%);
+}
+.insta-card img {
+  display: block;
+  width: 230px;
+  max-width: 100%;
+  border-radius: 12px;
+  margin: 0 auto 1rem;
+}
+.insta-card .btn {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.65rem 1.35rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.insta-card .btn:hover {
+  background: var(--accent-dark);
+  transform: translateY(-1px);
+}
+.insta-card .handle {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-top: 0.6rem;
+  overflow-wrap: anywhere;
+}
+
+/* Contact */
+.contact-card {
+  max-width: 560px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 2rem 1.75rem;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+.contact-card p {
+  margin: 0.45rem 0;
+  font-size: 1.03rem;
+  color: var(--muted);
+}
+.contact-card a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(184, 93, 59, 0.35);
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+.contact-card a:hover {
+  color: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+.contact-location {
+  margin-top: 0.85rem;
+  display: inline-flex;
+}
+
+/* Pied de page */
+footer {
+  background: var(--bg);
+  text-align: center;
+  padding: 2.2rem 1.5rem;
+  font-size: 0.86rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
