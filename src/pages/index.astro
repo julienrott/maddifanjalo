@@ -1190,7 +1190,7 @@ const ld = {
             submitBtn.disabled = true;
             submitBtn.setAttribute('aria-busy', 'true');
             submitBtn.classList.add('is-loading');
-            if (btnLabel) btnLabel.textContent = 'Envoi en cours…';
+            if (btnLabel) btnLabel.textContent = 'Envoi en cours...';
             if (feedback) feedback.className = 'form-feedback';
 
             try {
@@ -1203,8 +1203,7 @@ const ld = {
                 payload = {
                   name,
                   email,
-                  phone,
-                  subject: `[Madd'ifa Njalo] ${subject}`,
+                  telephone: phone || 'Non renseigné',
                   _subject: `[Madd'ifa Njalo] ${subject}`,
                   message,
                 };
@@ -1216,22 +1215,21 @@ const ld = {
                   from_name: name,
                   name,
                   email,
-                  phone,
+                  telephone: phone || 'Non renseigné',
                   subject: `[Madd'ifa Njalo] ${subject}`,
                   message,
                 };
               } else {
-                // Endpoint direct prêt à l'emploi vers l'adresse de l'élevage (FormSubmit JSON)
-                endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(to)}`;
+                // Endpoint FormSubmit AJAX direct (adresse littérale sans encodage %40)
+                endpoint = `https://formsubmit.co/ajax/${to}`;
                 payload = {
                   name,
                   email,
-                  phone: phone || 'Non renseigné',
+                  telephone: phone || 'Non renseigné',
                   _subject: `[Madd'ifa Njalo] ${subject}`,
                   _replyto: email,
-                  _template: 'table',
                   _captcha: 'false',
-                  sujet: subject,
+                  _template: 'table',
                   message,
                 };
               }
@@ -1245,26 +1243,35 @@ const ld = {
                 body: JSON.stringify(payload),
               });
 
-              const result = await response.json().catch(() => ({}));
+              const data = await response.json().catch(() => ({}));
               const isSuccess =
                 response.ok &&
-                result.success !== false &&
-                result.success !== 'false' &&
-                !result.error;
+                (data.success === true || data.success === 'true' || data.ok === true);
 
-              if (!isSuccess) {
-                throw new Error(result.message || result.error || `HTTP ${response.status}`);
+              if (isSuccess) {
+                form.reset();
+                const safeName = name.replace(/[<>&"]/g, '');
+                setFeedback(
+                  'success',
+                  `<strong>Merci ${safeName} !</strong> Votre message a bien été envoyé à l'élevage Madd'ifa Njalo. Nous vous répondrons très prochainement.`
+                );
+                return;
               }
 
-              form.reset();
-              setFeedback(
-                'success',
-                `<strong>Merci ${name.replace(/[<>&"]/g, '')} !</strong> Votre message a bien été envoyé à l'élevage Madd'ifa Njalo. Nous vous répondrons dans les plus brefs délais.`
-              );
+              const apiMsg = String(data.message || data.error || '');
+              if (/activat/i.test(apiMsg)) {
+                setFeedback(
+                  'success',
+                  `<strong>Activation du formulaire en cours :</strong> FormSubmit vient d'envoyer un e-mail de confirmation unique sur <strong>${to}</strong> (vérifiez aussi les spams). Cliquez une seule fois sur « Activate Form », puis tous les prochains messages arriveront directement dans votre boîte.`
+                );
+                return;
+              }
+
+              throw new Error(apiMsg || `HTTP ${response.status}`);
             } catch (err) {
               setFeedback(
                 'error',
-                `<strong>L'envoi n'a pas pu aboutir pour le moment.</strong> Vous pouvez réessayer dans quelques instants, ou nous écrire directement sur <a href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=Contact%20%E2%80%94%20Madd%27ifa%20Njalo" target="_blank" rel="noopener noreferrer">Gmail (${to})</a> ou via WhatsApp.`
+                `<strong>L'envoi n'a pas pu aboutir pour le moment.</strong> Vous pouvez réessayer dans quelques instants, ou nous écrire directement sur <a href="https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=Contact%20%E2%80%94%20Madd%27ifa%20Njalo" target="_blank" rel="noopener noreferrer">Gmail (${to})</a> ou via <a href="https://wa.me/33661731132?text=Bonjour%20Madd%27ifa%20Njalo%2C%20je%20souhaite%20%C3%A9changer%20avec%20vous." target="_blank" rel="noopener noreferrer">WhatsApp</a>.`
               );
             } finally {
               submitBtn.disabled = false;

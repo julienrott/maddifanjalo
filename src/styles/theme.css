@@ -52,6 +52,10 @@ body {
   width: 100%;
   scroll-margin-top: calc(var(--nav-h, 58px) + 10px);
 }
+#videos,
+#photos {
+  scroll-margin-top: calc(var(--nav-h, 58px) + 20px);
+}
 .band--alabaster {
   background: var(--bg);
 }

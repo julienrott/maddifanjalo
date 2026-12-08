@@ -100,6 +100,7 @@ const groupedDogs = DOG_CATEGORIES.map((category) => ({
     </div>
 
     <a class="nav-link" href={homeAnchor('vie-quotidienne')}>Vie quotidienne</a>
+    <a class="nav-link" href={homeAnchor('videos')}>Vidéos</a>
     <a class="nav-link" href={homeAnchor('rhodesian-ridgeback')}>Rhodesian Ridgeback</a>
     <a class="nav-link" href={homeAnchor('instagram')}>Instagram</a>
     <a class="nav-link" href={homeAnchor('contact')}>Contact</a>
@@ -126,14 +127,14 @@ const groupedDogs = DOG_CATEGORIES.map((category) => ({
   }
 
   .site-nav-bar {
-    max-width: 1180px;
+    max-width: 1240px;
     margin: 0 auto;
-    padding: 0.72rem 1rem;
+    padding: 0.72rem 0.9rem;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 0.35rem 1.05rem;
+    gap: 0.35rem 0.9rem;
   }
 
   .nav-link {
@@ -332,16 +333,16 @@ const groupedDogs = DOG_CATEGORIES.map((category) => ({
     white-space: nowrap;
   }
 
-  /* Smartphone portrait : 2 rangées compactes équilibrées (4 + 4) et menus centrés sans débordement */
+  /* Smartphone portrait : 2 rangées compactes équilibrées (4 + 5) et menus centrés sans débordement */
   @media (max-width: 768px) {
     .site-nav-bar {
-      padding: 0.42rem 0.25rem;
-      gap: 0.14rem 0.24rem;
+      padding: 0.42rem 0.2rem;
+      gap: 0.14rem 0.2rem;
     }
     .nav-link {
-      font-size: 0.69rem;
-      padding: 0.18rem 0.2rem;
-      gap: 0.16rem;
+      font-size: 0.655rem;
+      padding: 0.16rem 0.16rem;
+      gap: 0.14rem;
       letter-spacing: 0;
     }
     .nav-caret {
@@ -365,12 +366,12 @@ const groupedDogs = DOG_CATEGORIES.map((category) => ({
   /* Smartphone paysage : 1 ligne compacte pour préserver 100 % du cadrage hero validé */
   @media (orientation: landscape) and (max-height: 540px) {
     .site-nav-bar {
-      padding: 0.26rem 0.45rem;
-      gap: 0.16rem 0.46rem;
+      padding: 0.26rem 0.35rem;
+      gap: 0.14rem 0.34rem;
     }
     .nav-link {
-      font-size: 0.71rem;
-      padding: 0.14rem 0.2rem;
+      font-size: 0.68rem;
+      padding: 0.14rem 0.16rem;
       letter-spacing: 0;
     }
     .nav-menu,
