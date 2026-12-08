@@ -41,42 +41,54 @@ export const DOGS = [
     role: 'Mâle',
     inMemory: false,
     folder: 'images/chiens/nyangoma-i-am-urus',
-    portrait: null, // ex: 'portrait.jpg' (relatif à `folder`)
-    gallery: [], // ex: [{ file: 'galerie/01.jpg', alt: '...', caption: '' }]
+    portrait: 'portrait.jpg',
+    portraitPosition: 'center 22%',
+    gallery: [
+      { file: 'galerie/01-portrait.jpg', alt: 'Portrait de Nyangoma I am Urus' },
+      { file: 'galerie/02-prairie.jpg', alt: 'Nyangoma I am Urus dans la prairie' },
+      { file: 'galerie/03-podium-championnat-france.jpg', alt: 'Nyangoma I am Urus sur le podium du Championnat de France' },
+      { file: 'galerie/04-chiot-valise.jpg', alt: 'Nyangoma I am Urus chiot' },
+      { file: 'galerie/05-profil-nature.jpg', alt: 'Profil de Nyangoma I am Urus en pleine nature' },
+      { file: 'galerie/06-regard-foret.jpg', alt: 'Nyangoma I am Urus en lisière de forêt' },
+      { file: 'galerie/07-podium-luxembourg.jpg', alt: 'Nyangoma I am Urus sur le podium au Luxembourg' },
+      { file: 'galerie/08-ring-allure.jpg', alt: 'Nyangoma I am Urus aux allures en exposition' },
+    ],
     instagram: 'https://www.instagram.com/nyangoma_i_am_urus',
     bio: '',
     lof: {
-      number: '',
+      number: 'LOF 10106/1050',
       chip: '',
-      confirmed: null, // true | false | null (en attente)
+      confirmed: null, // true | false | null (à compléter à l'Étape 3)
       confirmationDate: '',
-      confirmationPdf: null, // ex: 'confirmation.pdf' (relatif à `folder`)
+      confirmationPdf: null,
     },
     pedigree: {
-      breeder: '',
+      label: 'Pédigrée',
+      registration: 'LOF 10106/1050',
+      breeder: 'Nyangoma',
       country: '',
       sire: '',
       dam: '',
-      pdf: null, // ex: 'pedigree.pdf'
+      pdf: 'pedigree.pdf',
       externalUrl: '',
     },
     health: {
-      hips: '', // Dysplasie des hanches (HD)
-      elbows: '', // Dysplasie des coudes (ED)
-      ocd: '', // Ostéochondrose épaule
-      dm: '', // Myélopathie dégénérative
-      jme: '', // Épilepsie myoclonique juvénile
-      eoad: '', // Surdité précoce adulte
-      hemophiliaB: '', // Hémophilie B
-      bLocus: '', // Locus B (truffe)
-      dLocus: '', // Locus D (dilution)
-      ridge: '', // Gène du ridge (R/R ou R/r)
-      thyroid: '', // Bilan thyroïdien
-      dnaProfile: '', // Identification génétique ADN
-      summaryPdf: null, // ex: 'bilan-sante.pdf'
-      certificates: [], // ex: [{ label: 'Dysplasie HD/ED', file: 'hd-ed.pdf' }]
+      hips: '',
+      elbows: '',
+      ocd: '',
+      dm: '',
+      jme: '',
+      eoad: '',
+      hemophiliaB: '',
+      bLocus: '',
+      dLocus: '',
+      ridge: '',
+      thyroid: '',
+      dnaProfile: '',
+      summaryPdf: null,
+      certificates: [],
     },
-    shows: [], // ex: [{ date: '', event: '', class: '', result: '' }]
+    shows: [],
   },
   {
     slug: 'rijstone-stardust-dream-athena',
@@ -90,23 +102,32 @@ export const DOGS = [
     role: 'Femelle',
     inMemory: false,
     folder: 'images/chiens/rijstone-stardust-dream-athena',
-    portrait: null,
-    gallery: [],
+    portrait: 'portrait.jpg',
+    portraitPosition: 'center 26%',
+    gallery: [
+      { file: 'galerie/01-exposition.jpg', alt: 'Rijstone Stardust Dream Athéna en exposition' },
+      { file: 'galerie/02-duo-maison.jpg', alt: 'Athéna et Urus à la maison' },
+      { file: 'galerie/03-portrait-douceur.jpg', alt: 'Portrait de Rijstone Stardust Dream Athéna' },
+      { file: 'galerie/04-sieste-canape.jpg', alt: 'Sieste complice sur le canapé' },
+      { file: 'galerie/05-duo-exterieur.jpg', alt: 'Athéna et Urus ensemble en extérieur' },
+    ],
     instagram: 'https://www.instagram.com/rijstone_stardust_dream_athena',
     bio: '',
     lof: {
-      number: '',
+      number: 'ANKC 3100499721',
       chip: '',
       confirmed: null,
       confirmationDate: '',
       confirmationPdf: null,
     },
     pedigree: {
-      breeder: '',
+      label: 'Pédigrée',
+      registration: 'ANKC 3100499721',
+      breeder: 'Rijstone',
       country: '',
       sire: '',
       dam: '',
-      pdf: null,
+      pdf: 'pedigree.pdf',
       externalUrl: '',
     },
     health: {
@@ -139,10 +160,19 @@ export const DOGS = [
     role: 'Notre regrettée fondatrice',
     inMemory: true,
     folder: 'images/chiens/akono-nayoma-fajua-kemi-maddy',
-    portrait: null,
-    gallery: [],
+    portrait: 'portrait.jpg',
+    portraitPosition: 'center 25%',
+    gallery: [
+      { file: 'galerie/01-mer-complicite.jpg', alt: 'Maddy au bord de la mer' },
+      { file: 'galerie/02-herbe-paquerettes.jpg', alt: 'Maddy allongée dans l’herbe fleurie' },
+      { file: 'galerie/03-sieste-chiot.jpg', alt: 'Moment de repos tout en douceur' },
+      { file: 'galerie/04-regard-doux.jpg', alt: 'Regard tendre de Maddy' },
+      { file: 'galerie/05-soleil.jpg', alt: 'Maddy au soleil' },
+      { file: 'galerie/06-tendresse-enfant.jpg', alt: 'Maddy auprès d’un enfant' },
+      { file: 'galerie/07-coin-du-feu.jpg', alt: 'Maddy au coin du feu' },
+    ],
     instagram: '',
-    bio: "Première Rhodesian Ridgeback de la famille, chien de cœur dont l'empreinte demeure à travers le nom Madd'ifa Njalo.",
+    bio: "Chienne de cœur et fondatrice de notre histoire, dont l'empreinte vit à travers le nom Madd'ifa Njalo.",
     lof: {
       number: '',
       chip: '',
@@ -151,11 +181,14 @@ export const DOGS = [
       confirmationPdf: null,
     },
     pedigree: {
-      breeder: '',
+      label: 'Pédigrée',
+      registration: '',
+      breeder: 'Akono Nayoma',
       country: '',
       sire: '',
       dam: '',
-      pdf: null,
+      pdf: null, // Pédigrée non encore déposé : état discret « à venir »
+      pendingLabel: 'Pédigrée à venir',
       externalUrl: '',
     },
     health: {
@@ -180,7 +213,6 @@ export const DOGS = [
 
 /**
  * Portées de l'élevage (utilisé par le menu « Chiots / Portées » et la section dédiée).
- * Ajouter une nouvelle portée ici mettra automatiquement à jour le menu déroulant.
  */
 export const LITTERS = [
   {

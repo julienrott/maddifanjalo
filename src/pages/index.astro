@@ -4,7 +4,7 @@ import Navbar from '../components/Navbar.astro';
 import settings from '../data/settings.json';
 import videos from '../data/videos.json';
 import photos from '../data/photos.json';
-import { DOG_CATEGORIES, LITTERS, getDogsByCategory } from '../data/dogs.js';
+import { DOG_CATEGORIES, LITTERS, getDogsByCategory, getDogMediaUrl } from '../data/dogs.js';
 
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 
@@ -13,13 +13,96 @@ function youtubeId(url: string): string | null {
   return m ? m[1] : null;
 }
 
-// QR codes Instagram (fournis par l'éleveur) : image + bouton en dessous
+// Photos éditoriales de la section « À propos » (triées dans public/images/a-propos/)
+const aboutPhotos = [
+  {
+    src: 'images/a-propos/01-maddy-mer.jpg',
+    alt: 'Maddy au bord de la mer',
+    caption: 'Maddy, 2013',
+  },
+  {
+    src: 'images/a-propos/02-famille-tendresse.jpg',
+    alt: 'Complicité en famille auprès des enfants',
+    caption: 'Chiens de famille',
+  },
+  {
+    src: 'images/a-propos/03-chiot-souvenir.jpg',
+    alt: 'Tendre chiot Rhodesian Ridgeback',
+    caption: 'Premiers souvenirs',
+  },
+  {
+    src: 'images/a-propos/04-standard-nature.jpg',
+    alt: 'Rhodesian Ridgeback dans la nature, respect du standard',
+    caption: 'Respect du standard',
+  },
+];
+
+// 4 repères ludiques du standard du Rhodesian Ridgeback (FCI n° 146)
+const standardMarkers = [
+  {
+    id: 'ridge',
+    tag: 'Signature',
+    title: 'La crête dorsale (le ridge)',
+    text: 'Sa signature unique à contre-poil sur le dos, avec ses deux couronnes symétriques.',
+  },
+  {
+    id: 'gabarit',
+    tag: 'Proportions',
+    title: 'Gabarit & élégance',
+    text: 'Environ 63–69 cm au garrot pour les mâles (36,5 kg indicatif) et 61–66 cm pour les femelles (32 kg indicatif), athlétique et équilibré.',
+  },
+  {
+    id: 'robe',
+    tag: 'Couleurs',
+    title: 'Robe froment & truffe',
+    text: 'Froment clair à froment rouge, truffe noire ou marron (livernose).',
+  },
+  {
+    id: 'temperament',
+    tag: 'Caractère',
+    title: 'Tempérament',
+    text: 'Loyal, sensible, calme à la maison, proche des siens.',
+  },
+];
+
+// Moments préférés (Vie quotidienne : nouvelles photos triées + photos d'élevage)
+const dailyMoments = [
+  { image: 'images/vie-quotidienne/01-sieste-canape.jpg', title: 'Sieste complice sur le canapé' },
+  { image: 'images/vie-quotidienne/02-duo-maison.jpg', title: 'Ensemble à la maison' },
+  { image: 'images/vie-quotidienne/03-repos-jardin.jpg', title: 'Douceur au jardin' },
+  { image: 'images/vie-quotidienne/04-ring-exposition.jpg', title: 'Aux allures en exposition' },
+  ...photos.items
+    .filter((p) => !['homme_chien.jpg', 'chien_enfant.jpg'].includes(p.image))
+    .map((p) => ({ image: 'images/photos/' + p.image, title: p.title })),
+];
+
+// Comptes Instagram avec aperçu visuel + QR code HD + lien direct
 const instaCards = [
-  { url: settings.instagram, qr: 'images/instagram-urus.png', name: 'Urus' },
-  { url: settings.instagram2, qr: 'images/instagram-athena.png', name: 'Athena' },
+  {
+    url: settings.instagram,
+    qr: 'images/instagram-urus.png',
+    name: 'Urus',
+    fullName: 'Nyangoma I am Urus',
+    previews: [
+      'images/chiens/nyangoma-i-am-urus/galerie/01-portrait.jpg',
+      'images/chiens/nyangoma-i-am-urus/galerie/05-profil-nature.jpg',
+      'images/chiens/nyangoma-i-am-urus/galerie/03-podium-championnat-france.jpg',
+    ],
+  },
+  {
+    url: settings.instagram2,
+    qr: 'images/instagram-athena.png',
+    name: 'Athéna',
+    fullName: 'Rijstone Stardust Dream Athéna',
+    previews: [
+      'images/chiens/rijstone-stardust-dream-athena/galerie/01-exposition.jpg',
+      'images/chiens/rijstone-stardust-dream-athena/galerie/03-portrait-douceur.jpg',
+      'images/chiens/rijstone-stardust-dream-athena/galerie/05-duo-exterieur.jpg',
+    ],
+  },
 ].filter((c) => c.url);
 
-// Découpage propre des paragraphes "À propos"
+// Découpage propre des paragraphes « À propos »
 const aboutParagraphs = (settings.aboutText || '')
   .split(/\n\s*\n/)
   .map((p) => p.trim())
@@ -78,6 +161,7 @@ const ld = {
     <style>
       /* =====================================================================
          HERO — Cadrages validés sur Ordinateur, Smartphone Portrait & Paysage
+         NE PAS MODIFIER
          ===================================================================== */
       header {
         position: relative;
@@ -507,25 +591,88 @@ const ld = {
     </script>
 
     <main>
+      <!-- ================================================================
+           SECTION À PROPOS : Récit, mosaïque photo animée & Standard ludique
+           ================================================================ -->
       <section id="a-propos" class="band band--alabaster">
         <div class="band-inner">
           <div class="section-header">
             <span class="eyebrow">Histoire &amp; philosophie</span>
             <h2>{settings.aboutTitle}</h2>
           </div>
-          <div class="about-prose">
-            {aboutParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+
+          <div class="about-layout">
+            <div class="about-prose">
+              {aboutParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+
+            <div class="about-collage" aria-label="Instantanés de l'élevage familial Madd'ifa Njalo">
+              {aboutPhotos.map((photo, idx) => (
+                <figure class={`collage-frame collage-frame--${idx + 1}`}>
+                  <img src={base + photo.src} alt={photo.alt} loading="lazy" />
+                  <figcaption class="collage-caption">{photo.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+
+          <div id="standard" class="standard-block">
+            <div class="standard-header">
+              <span class="eyebrow">Standard FCI n° 146</span>
+              <h3>Le Rhodesian Ridgeback en 4 repères</h3>
+              <p>L'essentiel de cette race d'exception, fidèle à son standard originel d'Afrique australe.</p>
+            </div>
+
+            <div class="standard-grid">
+              {standardMarkers.map((item) => (
+                <article class="standard-card">
+                  <div class="standard-card-head">
+                    <span class="standard-icon" aria-hidden="true">
+                      {item.id === 'ridge' && (
+                        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 3c-2.2 0-4 1.6-4 3.6 0 1.4.8 2.6 2 3.2L12 21l2-11.2c1.2-.6 2-1.8 2-3.2C16 4.6 14.2 3 12 3z" />
+                          <circle cx="9.6" cy="6.6" r="0.8" fill="currentColor" />
+                          <circle cx="14.4" cy="6.6" r="0.8" fill="currentColor" />
+                        </svg>
+                      )}
+                      {item.id === 'gabarit' && (
+                        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M4 20h16M7 16V4m0 0-2.5 2.5M7 4l2.5 2.5M14 16V8m0 0-2.5 2.5M14 8l2.5 2.5" />
+                        </svg>
+                      )}
+                      {item.id === 'robe' && (
+                        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="12" r="4" />
+                          <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" />
+                        </svg>
+                      )}
+                      {item.id === 'temperament' && (
+                        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 20.5s-7-4.5-9-8.8C1.5 8.5 3.6 5 7 5c2 0 3.6 1.1 5 2.8C13.4 6.1 15 5 17 5c3.4 0 5.5 3.5 4 6.7-2 4.3-9 8.8-9 8.8z" />
+                        </svg>
+                      )}
+                    </span>
+                    <span class="standard-tag">{item.tag}</span>
+                  </div>
+                  <h4>{item.title}</h4>
+                  <p>{item.text}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
+      <!-- ================================================================
+           SECTION NOS CHIENS : Aperçu avec portraits & Pédigrées (détail Étape 3)
+           ================================================================ -->
       <section id="nos-chiens" class="band band--sand">
         <div class="band-inner">
           <div class="section-header">
             <span class="eyebrow">La famille Rhodesian Ridgeback</span>
             <h2>Nos Chiens</h2>
             <p class="section-lead">
-              Découvrez nos compagnons, organisés par lignée. Leurs fiches complètes, bilans de santé, pedigrees et galeries photos arriveront prochainement.
+              Découvrez nos compagnons, organisés par lignée. Leurs fiches complètes, bilans de santé et galeries détaillées seront déployés à l'étape suivante.
             </p>
           </div>
 
@@ -536,29 +683,65 @@ const ld = {
                 <span class="badge badge--olive">{group.dogs.length}</span>
               </div>
               <div class="dogs-grid">
-                {group.dogs.map((dog) => (
-                  <article id={`chien-${dog.slug}`} class:list={['dog-card', dog.inMemory && 'dog-card--memory']}>
-                    <div class="dog-card-top">
-                      <span class:list={['badge', dog.inMemory ? 'badge--olive' : 'badge--terracotta']}>
-                        {dog.role} {dog.sexSymbol}
-                      </span>
-                      <span class="dog-card-meta">
-                        Né{dog.sex === 'female' ? 'e' : ''} le {dog.birthDateDisplay}
-                      </span>
-                    </div>
-                    <h4>{dog.name}</h4>
-                    {dog.bio && <p class="dog-card-bio">{dog.bio}</p>}
-                    <p class="dog-card-note">
-                      Fiche complète, santé, pedigree &amp; galerie en préparation
-                    </p>
-                  </article>
-                ))}
+                {group.dogs.map((dog) => {
+                  const portraitUrl = getDogMediaUrl(base, dog, dog.portrait);
+                  const pedigreeUrl = getDogMediaUrl(base, dog, dog.pedigree?.pdf);
+                  return (
+                    <article id={`chien-${dog.slug}`} class:list={['dog-card', dog.inMemory && 'dog-card--memory']}>
+                      {portraitUrl && (
+                        <div class="dog-card-media">
+                          <img
+                            src={portraitUrl}
+                            alt={`Portrait de ${dog.name}`}
+                            style={`object-position: ${dog.portraitPosition || 'center 25%'};`}
+                            loading="lazy"
+                          />
+                        </div>
+                      )}
+                      <div class="dog-card-content">
+                        <div class="dog-card-top">
+                          <span class:list={['badge', dog.inMemory ? 'badge--olive' : 'badge--terracotta']}>
+                            {dog.role} {dog.sexSymbol}
+                          </span>
+                          <span class="dog-card-meta">
+                            Né{dog.sex === 'female' ? 'e' : ''} le {dog.birthDateDisplay}
+                          </span>
+                        </div>
+                        <h4>{dog.name}</h4>
+                        {dog.bio && <p class="dog-card-bio">{dog.bio}</p>}
+
+                        <div class="dog-card-actions">
+                          {pedigreeUrl ? (
+                            <a
+                              class="btn-outline"
+                              href={pedigreeUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              Pédigrée (PDF)
+                            </a>
+                          ) : (
+                            <span class="badge badge--sand">
+                              {dog.pedigree?.pendingLabel || 'Pédigrée à venir'}
+                            </span>
+                          )}
+                          <span class="dog-card-note">
+                            {dog.gallery.length} photos · Fiche complète à venir
+                          </span>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             </div>
           ))}
         </div>
       </section>
 
+      <!-- ================================================================
+           SECTION CHIOTS / PORTÉES (détail réservé Étape 4)
+           ================================================================ -->
       <section id="portees" class="band band--alabaster">
         <div class="band-inner">
           <div class="section-header">
@@ -576,25 +759,34 @@ const ld = {
         </div>
       </section>
 
+      <!-- ================================================================
+           SECTION VIE QUOTIDIENNE : Moments préférés & Vidéos
+           ================================================================ -->
       <section id="vie-quotidienne" class="band band--sand">
         <div class="band-inner">
           <div class="section-header">
             <span class="eyebrow">Moments de vie &amp; partage</span>
             <h2>Vie quotidienne</h2>
+            <p class="section-lead">
+              Des instants vrais à la maison, en balade ou en exposition — le quotidien partagé avec nos Rhodesian Ridgebacks.
+            </p>
           </div>
 
           <div id="photos">
-            <h3 class="subsection-title">Photos</h3>
-            {photos.items.length === 0 && (
-              <div class="empty">Photos à venir — ajoutez-les depuis l'interface d'administration.</div>
-            )}
-            {photos.items.length > 0 && (
-              <div class="grid">
-                {photos.items.map((p) => (
-                  <div class="card">
-                    <img src={base + 'images/photos/' + p.image} alt={p.title} loading="lazy" />
-                    <div class="card-body"><h3>{p.title}</h3></div>
-                  </div>
+            <h3 class="subsection-title">Moments préférés</h3>
+            {dailyMoments.length === 0 ? (
+              <div class="empty">Photos à venir.</div>
+            ) : (
+              <div class="moments-grid">
+                {dailyMoments.map((item) => (
+                  <article class="card">
+                    <div class="card-media">
+                      <img src={base + item.image} alt={item.title} loading="lazy" />
+                    </div>
+                    <div class="card-body">
+                      <h3>{item.title}</h3>
+                    </div>
+                  </article>
                 ))}
               </div>
             )}
@@ -602,15 +794,14 @@ const ld = {
 
           <div id="videos">
             <h3 class="subsection-title">Vidéos</h3>
-            {videos.items.length === 0 && (
+            {videos.items.length === 0 ? (
               <div class="empty">Aucune vidéo pour le moment.</div>
-            )}
-            {videos.items.length > 0 && (
-              <div class="grid">
+            ) : (
+              <div class="videos-grid">
                 {videos.items.map((v) => {
                   const id = v.url ? youtubeId(v.url) : null;
                   if (id) return (
-                    <div class="card">
+                    <article class="card">
                       <iframe
                         src={'https://www.youtube.com/embed/' + id}
                         title={v.title}
@@ -622,16 +813,22 @@ const ld = {
                         <h3>{v.title}</h3>
                         {v.description && <p>{v.description}</p>}
                       </div>
-                    </div>
+                    </article>
                   );
                   if (v.file) return (
-                    <div class="card">
-                      <video controls preload="metadata" poster={base + 'videos/' + v.poster} src={base + 'videos/' + v.file}></video>
+                    <article class="card">
+                      <video
+                        controls
+                        preload="metadata"
+                        playsinline
+                        poster={base + 'videos/' + v.poster}
+                        src={base + 'videos/' + v.file}
+                      ></video>
                       <div class="card-body">
                         <h3>{v.title}</h3>
                         {v.description && <p>{v.description}</p>}
                       </div>
-                    </div>
+                    </article>
                   );
                   return null;
                 })}
@@ -641,47 +838,303 @@ const ld = {
         </div>
       </section>
 
+      <!-- ================================================================
+           SECTION INSTAGRAM : Aperçu visuel + QR code + lien direct
+           ================================================================ -->
       {instaCards.length > 0 && (
         <section id="instagram" class="band band--alabaster">
           <div class="band-inner">
             <div class="section-header">
               <span class="eyebrow">Suivez nos aventures</span>
               <h2>Instagram</h2>
+              <p class="section-lead">
+                Retrouvez nos dernières sorties, expositions et moments tendres au fil des semaines sur les comptes officiels d'Urus et d'Athéna.
+              </p>
             </div>
             <div class="insta-cards">
-              {instaCards.map((c) => (
-                <div class="insta-card">
-                  <img src={base + c.qr} alt={'QR code Instagram ' + c.name} loading="lazy" />
-                  <a class="btn" href={c.url} target="_blank" rel="noopener">Suivre @{c.url.split('/').filter(Boolean).pop()}</a>
-                  <div class="handle">Instagram de {c.name}</div>
-                </div>
-              ))}
+              {instaCards.map((c) => {
+                const handle = c.url.split('/').filter(Boolean).pop();
+                return (
+                  <article class="insta-card">
+                    <div class="insta-preview-strip">
+                      {c.previews.map((img, i) => (
+                        <img
+                          src={base + img}
+                          alt={`Aperçu Instagram de ${c.name} ${i + 1}`}
+                          loading="lazy"
+                        />
+                      ))}
+                    </div>
+                    <div class="insta-qr-row">
+                      <img class="insta-qr" src={base + c.qr} alt={'QR code Instagram ' + c.name} loading="lazy" />
+                      <div class="insta-info">
+                        <h3>{c.fullName}</h3>
+                        <span class="handle">@{handle}</span>
+                        <a class="btn" href={c.url} target="_blank" rel="noopener noreferrer">
+                          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                          </svg>
+                          Suivre {c.name}
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
       )}
 
+      <!-- ================================================================
+           SECTION CONTACT : Coordonnées + Formulaire chaleureux
+           ================================================================ -->
       <section id="contact" class="band band--sand">
         <div class="band-inner">
           <div class="section-header">
             <span class="eyebrow">Échanger autour de votre projet</span>
             <h2>Contactez-nous</h2>
+            <p class="section-lead">
+              Une question sur le Rhodesian Ridgeback, nos chiens ou une future portée ? C'est toujours un plaisir de prendre le temps d'échanger.
+            </p>
           </div>
-          <div class="contact-card">
-            <p><a href={'mailto:' + settings.email}>{settings.email}</a></p>
-            <p>{settings.phone}</p>
-            {settings.address && (
-              <div class="contact-location">
-                <span class="badge badge--olive">{settings.address}</span>
+
+          <div class="contact-layout">
+            <div class="contact-info-card">
+              <h3>Venir à notre rencontre</h3>
+              <p class="contact-intro">
+                Nos chiens vivent à la maison, au cœur de notre quotidien familial. Si cette façon de vivre avec le Rhodesian Ridgeback résonne en vous, écrivez-nous ou appelez-nous pour faire connaissance.
+              </p>
+
+              <ul class="contact-list">
+                <li>
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <path d="m22 7-10 6L2 7" />
+                    </svg>
+                  </span>
+                  <a href={'mailto:' + settings.email}>{settings.email}</a>
+                </li>
+                <li>
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                  </span>
+                  <a href={'tel:' + settings.phone.replace(/\s+/g, '')}>{settings.phone}</a>
+                </li>
+                {settings.address && (
+                  <li>
+                    <span class="contact-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
+                    </span>
+                    <span>Auvergne-Rhône-Alpes · {settings.address}</span>
+                  </li>
+                )}
+              </ul>
+
+              <div class="trust-badges">
+                <span class="badge badge--olive">Membre RRCF</span>
+                <span class="badge badge--olive">Titulaire ACACED</span>
+                <span class="badge badge--olive">Affixe FCI · SCC</span>
               </div>
-            )}
+            </div>
+
+            <div class="contact-form-card">
+              <h3>Envoyer un message</h3>
+              <form id="contact-form" class="contact-form" data-email={settings.email}>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="contact-name">Nom &amp; Prénom *</label>
+                    <input id="contact-name" name="name" type="text" required autocomplete="name" placeholder="Votre nom" />
+                  </div>
+                  <div class="form-field">
+                    <label for="contact-email">Adresse e-mail *</label>
+                    <input id="contact-email" name="email" type="email" required autocomplete="email" placeholder="vous@exemple.fr" />
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="contact-phone">Téléphone (facultatif)</label>
+                    <input id="contact-phone" name="phone" type="tel" autocomplete="tel" placeholder="06 00 00 00 00" />
+                  </div>
+                  <div class="form-field">
+                    <label for="contact-subject">Sujet *</label>
+                    <select id="contact-subject" name="subject" required>
+                      <option value="Découvrir l'élevage & rencontrer vos chiens">Découvrir l'élevage &amp; rencontrer vos chiens</option>
+                      <option value="Renseignements sur une prochaine portée">Renseignements sur une prochaine portée</option>
+                      <option value="Question sur le Rhodesian Ridgeback">Question sur le Rhodesian Ridgeback</option>
+                      <option value="Autre demande">Autre demande</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-message">Votre message *</label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    required
+                    placeholder="Parlez-nous de vous, de votre foyer et de votre projet..."
+                  ></textarea>
+                </div>
+
+                <div class="form-footer">
+                  <span class="form-hint">* Champs requis — ouvre votre messagerie pré-remplie.</span>
+                  <button type="submit" class="btn-primary">Envoyer mon message</button>
+                </div>
+
+                <div id="contact-feedback" class="form-feedback" role="status" aria-live="polite">
+                  Votre message est prêt dans votre messagerie vers <strong>{settings.email}</strong>. Si votre client mail ne s'est pas ouvert automatiquement, vous pouvez copier notre adresse :
+                  <br />
+                  <button type="button" id="copy-email-btn">Copier l'adresse {settings.email}</button>
+                </div>
+              </form>
+            </div>
           </div>
         </div>
       </section>
     </main>
 
-    <footer>
-      © {new Date().getFullYear()} {settings.title} — Élevage familial de Rhodesian Ridgeback
+    <!-- ================================================================
+         PIED DE PAGE : Liens officiels RRCF, SCC & Mentions légales / Médiateur
+         ================================================================ -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h3>{settings.title}</h3>
+          <p>{settings.tagline}</p>
+          {settings.motto && <p class="footer-motto">{`«\u00A0${settings.motto}\u00A0»`}</p>}
+        </div>
+
+        <div class="footer-col">
+          <h4>Organismes &amp; Standard</h4>
+          <ul class="footer-links">
+            <li>
+              <a href="https://www.rrcf.fr/" target="_blank" rel="noopener noreferrer">
+                RRCF — Rhodesian Ridgeback Club de France
+                <span class="link-sub">Club officiel de race affilié à la SCC</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.centrale-canine.fr/" target="_blank" rel="noopener noreferrer">
+                SCC — Société Centrale Canine
+                <span class="link-sub">Livre des Origines Français (LOF)</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.fci.be/fr/nomenclature/RHODESIAN-RIDGEBACK-146.html" target="_blank" rel="noopener noreferrer">
+                Standard FCI n° 146
+                <span class="link-sub">Fédération Cynologique Internationale</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Informations réglementaires</h4>
+          <ul class="footer-links">
+            <li>
+              <a href="#mentions-legales" id="open-legal-link">
+                Mentions légales &amp; confidentialité
+                <span class="link-sub">Éditeur, hébergement &amp; RGPD</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://mediavet.net/" target="_blank" rel="noopener noreferrer">
+                Médiateur de la consommation (MEDIAVET)
+                <span class="link-sub">Articles L.612-1 et s. du Code de la consommation</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <details id="mentions-legales" class="legal-details">
+        <summary>Afficher les mentions légales &amp; informations de médiation</summary>
+        <div class="legal-box">
+          <div>
+            <strong>Éditeur du site</strong><br />
+            Élevage familial <strong>{settings.title}</strong> — Rhodesian Ridgeback (Affixe FCI / SCC, titulaire de l'ACACED, membre du RRCF).<br />
+            Contact : <a href={'mailto:' + settings.email}>{settings.email}</a> · {settings.phone}.
+          </div>
+          <div>
+            <strong>Médiation de la consommation</strong><br />
+            Conformément aux articles L.612-1 et suivants du Code de la consommation, tout acquéreur dispose du droit de recourir gratuitement à un médiateur de la consommation en vue de la résolution amiable d'un litige (<a href="https://mediavet.net/" target="_blank" rel="noopener noreferrer">MEDIAVET — Convention de médiation de la filière canine</a>).
+          </div>
+          <div>
+            <strong>Hébergement &amp; données personnelles</strong><br />
+            Site statique hébergé sur GitHub Pages (GitHub, Inc.). Aucun traceur publicitaire n'est déposé ; les informations transmises par e-mail servent uniquement à répondre à votre demande.
+          </div>
+        </div>
+      </details>
+
+      <div class="footer-bottom">
+        © {new Date().getFullYear()} {settings.title} — Élevage familial de Rhodesian Ridgeback · Tous droits réservés
+      </div>
     </footer>
+
+    <script is:inline>
+      (() => {
+        const form = document.getElementById('contact-form');
+        const feedback = document.getElementById('contact-feedback');
+        const copyBtn = document.getElementById('copy-email-btn');
+        const legalLink = document.getElementById('open-legal-link');
+        const legalDetails = document.getElementById('mentions-legales');
+
+        if (legalLink && legalDetails) {
+          legalLink.addEventListener('click', () => {
+            legalDetails.open = true;
+          });
+        }
+
+        if (form) {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const to = form.getAttribute('data-email') || 'maddifa.njalo@gmail.com';
+            const name = form.querySelector('#contact-name')?.value.trim() || '';
+            const email = form.querySelector('#contact-email')?.value.trim() || '';
+            const phone = form.querySelector('#contact-phone')?.value.trim() || '';
+            const subject = form.querySelector('#contact-subject')?.value || 'Contact site Madd\'ifa Njalo';
+            const message = form.querySelector('#contact-message')?.value.trim() || '';
+
+            const bodyLines = [
+              `Bonjour,`,
+              ``,
+              message,
+              ``,
+              `---`,
+              `Nom : ${name}`,
+              `E-mail : ${email}`,
+              phone ? `Téléphone : ${phone}` : null,
+            ].filter((line) => line !== null);
+
+            const mailtoUrl = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(`[Madd'ifa Njalo] ${subject}`)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+            window.location.href = mailtoUrl;
+
+            if (feedback) feedback.classList.add('is-visible');
+          });
+        }
+
+        if (copyBtn && form) {
+          copyBtn.addEventListener('click', async () => {
+            const to = form.getAttribute('data-email') || 'maddifa.njalo@gmail.com';
+            try {
+              await navigator.clipboard.writeText(to);
+              copyBtn.textContent = `Adresse copiée : ${to}`;
+            } catch {
+              copyBtn.textContent = to;
+            }
+          });
+        }
+      })();
+    </script>
   </body>
 </html>
