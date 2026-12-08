@@ -50,7 +50,7 @@ body {
 /* Bandes éditoriales alternées (albâtre pur #FCFBF9 / sable clair #F3EDE4) */
 .band {
   width: 100%;
-  scroll-margin-top: 4.5rem;
+  scroll-margin-top: calc(var(--nav-h, 58px) + 10px);
 }
 .band--alabaster {
   background: var(--bg);

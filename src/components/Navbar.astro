@@ -100,6 +100,7 @@ const groupedDogs = DOG_CATEGORIES.map((category) => ({
     </div>
 
     <a class="nav-link" href={homeAnchor('vie-quotidienne')}>Vie quotidienne</a>
+    <a class="nav-link" href={homeAnchor('rhodesian-ridgeback')}>Rhodesian Ridgeback</a>
     <a class="nav-link" href={homeAnchor('instagram')}>Instagram</a>
     <a class="nav-link" href={homeAnchor('contact')}>Contact</a>
   </div>
@@ -125,14 +126,14 @@ const groupedDogs = DOG_CATEGORIES.map((category) => ({
   }
 
   .site-nav-bar {
-    max-width: 1120px;
+    max-width: 1180px;
     margin: 0 auto;
-    padding: 0.72rem 1.15rem;
+    padding: 0.72rem 1rem;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 0.35rem 1.25rem;
+    gap: 0.35rem 1.05rem;
   }
 
   .nav-link {
@@ -331,21 +332,21 @@ const groupedDogs = DOG_CATEGORIES.map((category) => ({
     white-space: nowrap;
   }
 
-  /* Smartphone portrait : 2 rangées compactes équilibrées et menus centrés sans débordement */
+  /* Smartphone portrait : 2 rangées compactes équilibrées (4 + 4) et menus centrés sans débordement */
   @media (max-width: 768px) {
     .site-nav-bar {
-      padding: 0.44rem 0.35rem;
-      gap: 0.16rem 0.34rem;
+      padding: 0.42rem 0.25rem;
+      gap: 0.14rem 0.24rem;
     }
     .nav-link {
-      font-size: 0.74rem;
-      padding: 0.2rem 0.24rem;
-      gap: 0.2rem;
-      letter-spacing: 0.005em;
+      font-size: 0.69rem;
+      padding: 0.18rem 0.2rem;
+      gap: 0.16rem;
+      letter-spacing: 0;
     }
     .nav-caret {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
     }
     .nav-dropdown {
       position: static;
@@ -364,12 +365,13 @@ const groupedDogs = DOG_CATEGORIES.map((category) => ({
   /* Smartphone paysage : 1 ligne compacte pour préserver 100 % du cadrage hero validé */
   @media (orientation: landscape) and (max-height: 540px) {
     .site-nav-bar {
-      padding: 0.28rem 0.65rem;
-      gap: 0.2rem 0.65rem;
+      padding: 0.26rem 0.45rem;
+      gap: 0.16rem 0.46rem;
     }
     .nav-link {
-      font-size: 0.74rem;
-      padding: 0.16rem 0.26rem;
+      font-size: 0.71rem;
+      padding: 0.14rem 0.2rem;
+      letter-spacing: 0;
     }
     .nav-menu,
     .nav-menu--dogs,
@@ -451,9 +453,14 @@ const groupedDogs = DOG_CATEGORIES.map((category) => ({
     const syncStickyState = () => {
       const rect = nav.getBoundingClientRect();
       nav.classList.toggle('is-stuck', rect.top <= 1);
+      document.documentElement.style.setProperty('--nav-h', Math.ceil(rect.height) + 'px');
     };
     syncStickyState();
     window.addEventListener('scroll', syncStickyState, { passive: true });
+    window.addEventListener('load', syncStickyState, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(syncStickyState).observe(nav);
+    }
     window.addEventListener('resize', () => {
       syncStickyState();
       dropdowns.forEach((dd) => {
