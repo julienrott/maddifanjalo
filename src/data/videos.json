@@ -1,10 +1,19 @@
 {
   "items": [
     {
+      "title": "Instants de vie — Madd'ifa Njalo",
+      "file": "",
+      "poster": "",
+      "url": "https://youtube.com/shorts/7JM5S9pI4QU",
+      "format": "vertical",
+      "description": "Un aperçu en vidéo du quotidien de nos Rhodesian Ridgebacks."
+    },
+    {
       "title": "Présentation de l'élevage",
       "file": "presentation.mp4",
       "poster": "presentation_poster.jpg",
       "url": "",
+      "format": "vertical",
       "description": "Vidéo de présentation de l'élevage Madd'ifa Njalo."
     }
   ]

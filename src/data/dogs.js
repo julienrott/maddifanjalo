@@ -55,6 +55,7 @@ export const DOGS = [
       { file: 'galerie/08-ring-allure.jpg', alt: 'Nyangoma I am Urus aux allures en exposition', position: 'center 42%' },
     ],
     instagram: 'https://www.instagram.com/nyangoma_i_am_urus',
+    lofSelectUrl: 'https://www.centrale-canine.fr/lofselect/chien/nyangoma-i-am-urus-8597359',
     bio: '',
     lof: {
       number: 'LOF 10106/1050',
@@ -113,6 +114,7 @@ export const DOGS = [
       { file: 'galerie/05-duo-exterieur.jpg', alt: 'Athéna et Urus ensemble en extérieur', position: 'center 26%' },
     ],
     instagram: 'https://www.instagram.com/rijstone_stardust_dream_athena',
+    lofSelectUrl: 'https://www.centrale-canine.fr/lofselect/chien-ws/9044832',
     bio: '',
     lof: {
       number: 'ANKC 3100499721',
@@ -173,6 +175,7 @@ export const DOGS = [
       { file: 'galerie/07-coin-du-feu.jpg', alt: 'Maddy au coin du feu', position: 'center 36%' },
     ],
     instagram: '',
+    lofSelectUrl: '',
     bio: "Chienne de cœur et fondatrice de notre histoire, dont l'empreinte vit à travers le nom Madd'ifa Njalo.",
     lof: {
       number: '',

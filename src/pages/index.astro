@@ -6,8 +6,10 @@ import Lightbox from '../components/Lightbox.astro';
 import settings from '../data/settings.json';
 import videos from '../data/videos.json';
 import photos from '../data/photos.json';
+import { DOGS } from '../data/dogs.js';
 
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const lofSelectDogs = DOGS.filter((d) => d.lofSelectUrl);
 
 function youtubeId(url: string): string | null {
   const m = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
@@ -790,17 +792,19 @@ const ld = {
 
           {videos.items.length > 0 && (
             <div id="videos">
-              <h3 class="subsection-title">Vidéo</h3>
+              <h3 class="subsection-title">Vidéos</h3>
               <div class="videos-grid">
                 {videos.items.map((v) => {
                   const id = v.url ? youtubeId(v.url) : null;
+                  const isVertical = v.format === 'vertical' || /\/shorts\//.test(v.url || '');
                   if (id) return (
-                    <article class="video-card">
-                      <div class="video-frame">
+                    <article class:list={['video-card', isVertical && 'video-card--vertical']}>
+                      <div class:list={['video-frame', isVertical && 'video-frame--vertical']}>
                         <iframe
-                          src={'https://www.youtube.com/embed/' + id}
+                          src={`https://www.youtube-nocookie.com/embed/${id}`}
                           title={v.title}
-                          allow="accelerometer; encrypted-media; picture-in-picture"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          referrerpolicy="strict-origin-when-cross-origin"
                           allowfullscreen
                           loading="lazy"
                         ></iframe>
@@ -812,8 +816,8 @@ const ld = {
                     </article>
                   );
                   if (v.file) return (
-                    <article class="video-card">
-                      <div class="video-frame">
+                    <article class:list={['video-card', isVertical && 'video-card--vertical']}>
+                      <div class:list={['video-frame', isVertical && 'video-frame--vertical']}>
                         <video
                           controls
                           preload="metadata"
@@ -963,6 +967,32 @@ const ld = {
                   <span class="badge badge--olive">Affixe FCI · SCC</span>
                   <span class="badge badge--olive">ACACED &amp; TAV</span>
                 </div>
+
+                {lofSelectDogs.length > 0 && (
+                  <div class="lof-select-panel">
+                    <img
+                      class="lof-select-logo"
+                      src={base + 'images/logos/lof-select.jpg'}
+                      alt="LOF Select — Société Centrale Canine"
+                      loading="lazy"
+                    />
+                    <div class="lof-select-links">
+                      <span class="lof-select-title">Fiches officielles LOF Select</span>
+                      <div class="lof-select-pills">
+                        {lofSelectDogs.map((dog) => (
+                          <a
+                            class="lof-select-pill"
+                            href={dog.lofSelectUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {dog.callName} {dog.sexSymbol} ↗
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 

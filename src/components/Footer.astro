@@ -1,7 +1,9 @@
 ---
 import settings from '../data/settings.json';
+import { DOGS } from '../data/dogs.js';
 
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const lofSelectDogs = DOGS.filter((d) => d.lofSelectUrl);
 
 const officialLogos = [
   {
@@ -21,6 +23,12 @@ const officialLogos = [
     short: 'FCI',
     href: 'https://www.fci.be/fr/',
     img: 'images/logos/fci.jpg',
+  },
+  {
+    name: 'LOF Select — Fiches officielles Centrale Canine',
+    short: 'LOF Select',
+    href: 'https://www.centrale-canine.fr/lofselect/chien/nyangoma-i-am-urus-8597359',
+    img: 'images/logos/lof-select.jpg',
   },
 ];
 ---
@@ -66,6 +74,13 @@ const officialLogos = [
             FCI — Fédération Cynologique Internationale
           </a>
         </li>
+        {lofSelectDogs.map((dog) => (
+          <li>
+            <a href={dog.lofSelectUrl} target="_blank" rel="noopener noreferrer">
+              LOF Select — {dog.name} {dog.sexSymbol}
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
 

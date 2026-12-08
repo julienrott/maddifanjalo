@@ -114,6 +114,18 @@ const dogGroups = DOG_CATEGORIES.map((category) => ({
                             Consulter le Pédigrée (PDF)
                           </a>
                         )}
+                        {dog.lofSelectUrl && (
+                          <a
+                            class="btn-lof-select"
+                            href={dog.lofSelectUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title={`Voir la fiche officielle LOF Select de ${dog.name}`}
+                          >
+                            <img src={base + 'images/logos/lof-select.jpg'} alt="LOF Select" loading="lazy" />
+                            <span>Fiche officielle LOF Select ↗</span>
+                          </a>
+                        )}
                         {dog.instagram && (
                           <a
                             class="btn-olive-outline"
