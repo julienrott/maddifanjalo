@@ -350,6 +350,20 @@ body {
   letter-spacing: 0.02em;
   pointer-events: none;
 }
+.collage-frame--1 .collage-caption {
+  top: 0.65rem;
+  bottom: auto;
+}
+.collage-frame--2 .collage-caption {
+  top: 0.65rem;
+  right: 0.65rem;
+  bottom: auto;
+  left: auto;
+}
+.collage-frame--4 .collage-caption {
+  right: 0.65rem;
+  left: auto;
+}
 
 @keyframes kenBurnsSoft {
   0% {
