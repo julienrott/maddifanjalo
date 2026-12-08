@@ -1,10 +1,11 @@
 ---
 import '../styles/theme.css';
 import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import Lightbox from '../components/Lightbox.astro';
 import settings from '../data/settings.json';
 import videos from '../data/videos.json';
 import photos from '../data/photos.json';
-import { DOG_CATEGORIES, LITTERS, getDogsByCategory, getDogMediaUrl } from '../data/dogs.js';
 
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 
@@ -13,7 +14,7 @@ function youtubeId(url: string): string | null {
   return m ? m[1] : null;
 }
 
-// Photos éditoriales de la section « À propos » (triées dans public/images/a-propos/)
+// Photos éditoriales de la section « À propos » (version sans smiley intégrée)
 const aboutPhotos = [
   {
     src: 'images/a-propos/01-maddy-mer.jpg',
@@ -22,7 +23,7 @@ const aboutPhotos = [
   },
   {
     src: 'images/a-propos/02-famille-tendresse.jpg',
-    alt: 'Complicité en famille auprès des enfants',
+    alt: 'Maddy et la complicité familiale auprès des enfants',
     caption: 'Chiens de famille',
   },
   {
@@ -49,7 +50,7 @@ const standardMarkers = [
     id: 'gabarit',
     tag: 'Proportions',
     title: 'Gabarit & élégance',
-    text: 'Environ 63–69 cm au garrot pour les mâles (36,5 kg indicatif) et 61–66 cm pour les femelles (32 kg indicatif), athlétique et équilibré.',
+    text: '63–69 cm (mâles) / 61–66 cm (femelles) et 36,5 kg (mâles) / 32 kg (femelles), athlétique et équilibré.',
   },
   {
     id: 'robe',
@@ -65,18 +66,60 @@ const standardMarkers = [
   },
 ];
 
-// Moments préférés (Vie quotidienne : nouvelles photos triées + photos d'élevage)
+// Moments préférés en mosaïque éditoriale à formats variés (portrait, paysage, carré)
+// avec positionnement soigné pour ne jamais couper une tête ni un sujet
 const dailyMoments = [
-  { image: 'images/vie-quotidienne/01-sieste-canape.jpg', title: 'Sieste complice sur le canapé' },
-  { image: 'images/vie-quotidienne/02-duo-maison.jpg', title: 'Ensemble à la maison' },
-  { image: 'images/vie-quotidienne/03-repos-jardin.jpg', title: 'Douceur au jardin' },
-  { image: 'images/vie-quotidienne/04-ring-exposition.jpg', title: 'Aux allures en exposition' },
-  ...photos.items
-    .filter((p) => !['homme_chien.jpg', 'chien_enfant.jpg'].includes(p.image))
-    .map((p) => ({ image: 'images/photos/' + p.image, title: p.title })),
+  {
+    image: 'images/vie-quotidienne/01-sieste-canape.jpg',
+    title: 'Sieste complice sur le canapé',
+    format: 'portrait',
+    position: 'center 38%',
+  },
+  {
+    image: 'images/photos/chien_endormi.jpg',
+    title: 'Bébé ridgeback endormi',
+    format: 'landscape',
+    position: 'center center',
+  },
+  {
+    image: 'images/vie-quotidienne/02-duo-maison.jpg',
+    title: 'Ensemble à la maison',
+    format: 'portrait',
+    position: 'center 36%',
+  },
+  {
+    image: 'images/vie-quotidienne/04-ring-exposition.jpg',
+    title: 'Aux allures en exposition',
+    format: 'landscape',
+    position: 'center 42%',
+  },
+  {
+    image: 'images/vie-quotidienne/03-repos-jardin.jpg',
+    title: 'Douceur au jardin',
+    format: 'square',
+    position: 'center 52%',
+  },
+  {
+    image: 'images/photos/chiot.jpg',
+    title: "Chiot Madd'ifa Njalo",
+    format: 'portrait',
+    position: 'center 22%',
+  },
+  {
+    image: 'images/photos/expo_stand.jpg',
+    title: "Exposition canine — stand Madd'ifa Njalo",
+    format: 'square',
+    position: 'center 24%',
+  },
+  {
+    image: 'images/photos/podium.jpg',
+    title: "Podium d'exposition",
+    format: 'portrait',
+    position: 'center 28%',
+  },
 ];
 
-// Comptes Instagram avec aperçu visuel + QR code HD + lien direct
+// Comptes Instagram avec aperçu visuel cliquable + QR code HD + lien direct
 const instaCards = [
   {
     url: settings.instagram,
@@ -84,9 +127,9 @@ const instaCards = [
     name: 'Urus',
     fullName: 'Nyangoma I am Urus',
     previews: [
-      'images/chiens/nyangoma-i-am-urus/galerie/01-portrait.jpg',
-      'images/chiens/nyangoma-i-am-urus/galerie/05-profil-nature.jpg',
-      'images/chiens/nyangoma-i-am-urus/galerie/03-podium-championnat-france.jpg',
+      { src: 'images/chiens/nyangoma-i-am-urus/galerie/01-portrait.jpg', alt: 'Portrait de Nyangoma I am Urus' },
+      { src: 'images/chiens/nyangoma-i-am-urus/galerie/05-profil-nature.jpg', alt: 'Nyangoma I am Urus dans la nature' },
+      { src: 'images/chiens/nyangoma-i-am-urus/galerie/03-podium-championnat-france.jpg', alt: 'Nyangoma I am Urus au Championnat de France' },
     ],
   },
   {
@@ -95,9 +138,9 @@ const instaCards = [
     name: 'Athéna',
     fullName: 'Rijstone Stardust Dream Athéna',
     previews: [
-      'images/chiens/rijstone-stardust-dream-athena/galerie/01-exposition.jpg',
-      'images/chiens/rijstone-stardust-dream-athena/galerie/03-portrait-douceur.jpg',
-      'images/chiens/rijstone-stardust-dream-athena/galerie/05-duo-exterieur.jpg',
+      { src: 'images/chiens/rijstone-stardust-dream-athena/galerie/01-exposition.jpg', alt: 'Rijstone Stardust Dream Athéna en exposition' },
+      { src: 'images/chiens/rijstone-stardust-dream-athena/galerie/03-portrait-douceur.jpg', alt: 'Portrait de Rijstone Stardust Dream Athéna' },
+      { src: 'images/chiens/rijstone-stardust-dream-athena/galerie/05-duo-exterieur.jpg', alt: 'Athéna et Urus ensemble' },
     ],
   },
 ].filter((c) => c.url);
@@ -108,16 +151,10 @@ const aboutParagraphs = (settings.aboutText || '')
   .map((p) => p.trim())
   .filter(Boolean);
 
-// Groupes de chiens alimentés dynamiquement par src/data/dogs.js
-const dogGroups = DOG_CATEGORIES.map((category) => ({
-  ...category,
-  dogs: getDogsByCategory(category.id),
-}));
-
-// URL canonique en prod (le domaine custom) — utilisée pour OG / JSON-LD / sitemap
+// URL canonique en prod
 const siteUrl = 'https://maddifanjalo.fr';
 
-// Données structurées LocalBusiness (SEO Google pour un élevage)
+// Données structurées LocalBusiness (SEO Google)
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
@@ -125,7 +162,12 @@ const ld = {
   description: settings.description,
   email: `mailto:${settings.email}`,
   telephone: settings.phone,
-  address: { '@type': 'PostalAddress', addressCountry: 'FR', addressRegion: 'Auvergne-Rhône-Alpes' },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Mertzwiller',
+    addressRegion: 'Grand Est (Alsace)',
+    addressCountry: 'FR',
+  },
   url: siteUrl,
   logo: siteUrl + '/images/logo.png',
   image: photos.items.slice(0, 3).map((p) => siteUrl + '/images/photos/' + p.image),
@@ -168,8 +210,8 @@ const ld = {
         overflow: hidden;
         background-color: #3a2617;
         color: #fdf7ee;
-        height: calc(100vh - var(--hero-offset, calc(var(--nav-h) + var(--notice-h))));
-        height: calc(100dvh - var(--hero-offset, calc(var(--nav-h) + var(--notice-h))));
+        height: calc(100vh - var(--hero-offset, var(--nav-h)));
+        height: calc(100dvh - var(--hero-offset, var(--nav-h)));
         min-height: 460px;
         display: flex;
         align-items: flex-start;
@@ -353,14 +395,6 @@ const ld = {
         :root {
           --nav-h: 72px;
         }
-        body:has(.construction) {
-          --notice-h: 56px;
-        }
-        :global(.construction) {
-          padding: 0.48rem 0.8rem;
-          font-size: 0.84rem;
-          line-height: 1.32;
-        }
         header {
           container-type: inline-size;
           min-height: 440px;
@@ -436,12 +470,6 @@ const ld = {
 
       /* Smartphone paysage */
       @media (orientation: landscape) and (max-height: 540px) {
-        :global(.construction) {
-          padding: 0.18rem 0.7rem;
-          font-size: 0.7rem;
-          line-height: 1.2;
-          border-bottom-width: 1px;
-        }
         header {
           container-type: normal;
           min-height: 200px;
@@ -540,11 +568,6 @@ const ld = {
     </style>
   </head>
   <body>
-    {settings.constructionNotice && (
-      <div class="construction">
-        <strong>{settings.constructionNotice}</strong>
-      </div>
-    )}
     <header id="accueil">
       <img
         class="hero-photo"
@@ -566,33 +589,28 @@ const ld = {
       </div>
     </header>
 
-    <Navbar />
+    <Navbar currentPage="accueil" />
 
     <script is:inline>
       (() => {
-        const notice = document.querySelector('.construction');
         const nav = document.querySelector('nav');
         const syncHeroHeight = () => {
-          const offset = Math.ceil(
-            (notice ? notice.getBoundingClientRect().height : 0) +
-            (nav ? nav.getBoundingClientRect().height : 0)
-          );
+          const offset = Math.ceil(nav ? nav.getBoundingClientRect().height : 0);
           document.documentElement.style.setProperty('--hero-offset', offset + 'px');
         };
         syncHeroHeight();
         window.addEventListener('resize', syncHeroHeight, { passive: true });
         window.addEventListener('load', syncHeroHeight, { passive: true });
-        if (typeof ResizeObserver !== 'undefined') {
+        if (typeof ResizeObserver !== 'undefined' && nav) {
           const ro = new ResizeObserver(syncHeroHeight);
-          if (notice) ro.observe(notice);
-          if (nav) ro.observe(nav);
+          ro.observe(nav);
         }
       })();
     </script>
 
     <main>
       <!-- ================================================================
-           SECTION À PROPOS : Récit, mosaïque photo animée & Standard ludique
+           1. SECTION À PROPOS : Récit, mosaïque photo animée & Standard FCI
            ================================================================ -->
       <section id="a-propos" class="band band--alabaster">
         <div class="band-inner">
@@ -608,7 +626,16 @@ const ld = {
 
             <div class="about-collage" aria-label="Instantanés de l'élevage familial Madd'ifa Njalo">
               {aboutPhotos.map((photo, idx) => (
-                <figure class={`collage-frame collage-frame--${idx + 1}`}>
+                <figure
+                  class={`collage-frame collage-frame--${idx + 1}`}
+                  data-lightbox
+                  data-lightbox-src={base + photo.src}
+                  data-lightbox-caption={`${photo.caption} — ${photo.alt}`}
+                  data-lightbox-group="a-propos"
+                  tabindex="0"
+                  role="button"
+                  aria-label={`Agrandir : ${photo.alt}`}
+                >
                   <img src={base + photo.src} alt={photo.alt} loading="lazy" />
                   <figcaption class="collage-caption">{photo.caption}</figcaption>
                 </figure>
@@ -659,108 +686,64 @@ const ld = {
                 </article>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
 
-      <!-- ================================================================
-           SECTION NOS CHIENS : Aperçu avec portraits & Pédigrées (détail Étape 3)
-           ================================================================ -->
-      <section id="nos-chiens" class="band band--sand">
-        <div class="band-inner">
-          <div class="section-header">
-            <span class="eyebrow">La famille Rhodesian Ridgeback</span>
-            <h2>Nos Chiens</h2>
-            <p class="section-lead">
-              Découvrez nos compagnons, organisés par lignée. Leurs fiches complètes, bilans de santé et galeries détaillées seront déployés à l'étape suivante.
-            </p>
-          </div>
-
-          {dogGroups.map((group) => (
-            <div id={group.anchor} class="dog-category-group">
-              <div class="dog-category-heading">
-                <h3>{group.label}</h3>
-                <span class="badge badge--olive">{group.dogs.length}</span>
+            <div class="standard-doc-panel">
+              <div
+                class="standard-plate"
+                data-lightbox
+                data-lightbox-src={base + 'images/standard/Standard_Rhodesian_Ridgeback_FCI.jpg'}
+                data-lightbox-caption="Standard FCI n° 146 — Planche morphologique officielle du Rhodesian Ridgeback"
+                data-lightbox-group="standard"
+                tabindex="0"
+                role="button"
+                aria-label="Agrandir la planche officielle du standard FCI n° 146"
+              >
+                <img
+                  src={base + 'images/standard/Standard_Rhodesian_Ridgeback_FCI.jpg'}
+                  alt="Planche officielle du standard FCI n° 146 du Rhodesian Ridgeback"
+                  loading="lazy"
+                />
+                <span class="standard-plate-hint">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3M11 8v6M8 11h6" />
+                  </svg>
+                  Cliquer pour agrandir la planche officielle
+                </span>
               </div>
-              <div class="dogs-grid">
-                {group.dogs.map((dog) => {
-                  const portraitUrl = getDogMediaUrl(base, dog, dog.portrait);
-                  const pedigreeUrl = getDogMediaUrl(base, dog, dog.pedigree?.pdf);
-                  return (
-                    <article id={`chien-${dog.slug}`} class:list={['dog-card', dog.inMemory && 'dog-card--memory']}>
-                      {portraitUrl && (
-                        <div class="dog-card-media">
-                          <img
-                            src={portraitUrl}
-                            alt={`Portrait de ${dog.name}`}
-                            style={`object-position: ${dog.portraitPosition || 'center 25%'};`}
-                            loading="lazy"
-                          />
-                        </div>
-                      )}
-                      <div class="dog-card-content">
-                        <div class="dog-card-top">
-                          <span class:list={['badge', dog.inMemory ? 'badge--olive' : 'badge--terracotta']}>
-                            {dog.role} {dog.sexSymbol}
-                          </span>
-                          <span class="dog-card-meta">
-                            Né{dog.sex === 'female' ? 'e' : ''} le {dog.birthDateDisplay}
-                          </span>
-                        </div>
-                        <h4>{dog.name}</h4>
-                        {dog.bio && <p class="dog-card-bio">{dog.bio}</p>}
 
-                        <div class="dog-card-actions">
-                          {pedigreeUrl ? (
-                            <a
-                              class="btn-outline"
-                              href={pedigreeUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
-                              Pédigrée (PDF)
-                            </a>
-                          ) : (
-                            <span class="badge badge--sand">
-                              {dog.pedigree?.pendingLabel || 'Pédigrée à venir'}
-                            </span>
-                          )}
-                          <span class="dog-card-note">
-                            {dog.gallery.length} photos · Fiche complète à venir
-                          </span>
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })}
+              <div class="standard-doc-copy">
+                <span class="badge badge--olive">Documentation officielle</span>
+                <h4>Consulter le Standard FCI n° 146 complet</h4>
+                <p>
+                  Retrouvez l'intégralité du standard officiel du Rhodesian Ridgeback publié par la Fédération Cynologique Internationale (morphologie, crête dorsale, allures et tempérament), en version française et anglaise.
+                </p>
+                <div class="standard-doc-links">
+                  <a
+                    class="btn-primary"
+                    href={base + 'documents/standard/Standard_Rhodesian_Ridgeback_FCI-fr.pdf'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Standard FCI — Français (PDF)
+                  </a>
+                  <a
+                    class="btn-outline"
+                    href={base + 'documents/standard/Standard_Rhodesian_Ridgeback_FCI-en.pdf'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    FCI Standard — English (PDF)
+                  </a>
+                </div>
               </div>
             </div>
-          ))}
-        </div>
-      </section>
-
-      <!-- ================================================================
-           SECTION CHIOTS / PORTÉES (détail réservé Étape 4)
-           ================================================================ -->
-      <section id="portees" class="band band--alabaster">
-        <div class="band-inner">
-          <div class="section-header">
-            <span class="eyebrow">L'avenir de l'élevage</span>
-            <h2>Chiots / Portées</h2>
           </div>
-          {LITTERS.map((litter) => (
-            <div id={litter.anchor} class="litter-card">
-              <span class="badge badge--olive">{litter.statusLabel}</span>
-              <h3>{litter.label}</h3>
-              <p>{litter.summary}</p>
-              <a class="btn-primary" href="#contact">Nous contacter pour en discuter</a>
-            </div>
-          ))}
         </div>
       </section>
 
       <!-- ================================================================
-           SECTION VIE QUOTIDIENNE : Moments préférés & Vidéos
+           2. SECTION VIE QUOTIDIENNE : Mosaïque éditoriale 2027 & Vidéo
            ================================================================ -->
       <section id="vie-quotidienne" class="band band--sand">
         <div class="band-inner">
@@ -768,64 +751,79 @@ const ld = {
             <span class="eyebrow">Moments de vie &amp; partage</span>
             <h2>Vie quotidienne</h2>
             <p class="section-lead">
-              Des instants vrais à la maison, en balade ou en exposition — le quotidien partagé avec nos Rhodesian Ridgebacks.
+              Des instants vrais à la maison, au jardin ou en exposition — cliquez sur une photo pour l'admirer en grand format.
             </p>
           </div>
 
           <div id="photos">
             <h3 class="subsection-title">Moments préférés</h3>
-            {dailyMoments.length === 0 ? (
-              <div class="empty">Photos à venir.</div>
-            ) : (
-              <div class="moments-grid">
-                {dailyMoments.map((item) => (
-                  <article class="card">
-                    <div class="card-media">
-                      <img src={base + item.image} alt={item.title} loading="lazy" />
-                    </div>
-                    <div class="card-body">
-                      <h3>{item.title}</h3>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
+            <div class="editorial-mosaic">
+              {dailyMoments.map((item) => (
+                <figure
+                  class="mosaic-card"
+                  data-lightbox
+                  data-lightbox-src={base + item.image}
+                  data-lightbox-caption={item.title}
+                  data-lightbox-group="vie-quotidienne"
+                  tabindex="0"
+                  role="button"
+                  aria-label={`Agrandir : ${item.title}`}
+                >
+                  <div class={`mosaic-media mosaic-media--${item.format}`}>
+                    <img
+                      src={base + item.image}
+                      alt={item.title}
+                      style={`object-position: ${item.position};`}
+                      loading="lazy"
+                    />
+                    <span class="zoom-badge" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                      </svg>
+                    </span>
+                  </div>
+                  <figcaption class="mosaic-caption">{item.title}</figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
 
-          <div id="videos">
-            <h3 class="subsection-title">Vidéos</h3>
-            {videos.items.length === 0 ? (
-              <div class="empty">Aucune vidéo pour le moment.</div>
-            ) : (
+          {videos.items.length > 0 && (
+            <div id="videos">
+              <h3 class="subsection-title">Vidéo</h3>
               <div class="videos-grid">
                 {videos.items.map((v) => {
                   const id = v.url ? youtubeId(v.url) : null;
                   if (id) return (
-                    <article class="card">
-                      <iframe
-                        src={'https://www.youtube.com/embed/' + id}
-                        title={v.title}
-                        allow="accelerometer; encrypted-media; picture-in-picture"
-                        allowfullscreen
-                        loading="lazy"
-                      ></iframe>
+                    <article class="video-card">
+                      <div class="video-frame">
+                        <iframe
+                          src={'https://www.youtube.com/embed/' + id}
+                          title={v.title}
+                          allow="accelerometer; encrypted-media; picture-in-picture"
+                          allowfullscreen
+                          loading="lazy"
+                        ></iframe>
+                      </div>
                       <div class="card-body">
-                        <h3>{v.title}</h3>
+                        <h4>{v.title}</h4>
                         {v.description && <p>{v.description}</p>}
                       </div>
                     </article>
                   );
                   if (v.file) return (
-                    <article class="card">
-                      <video
-                        controls
-                        preload="metadata"
-                        playsinline
-                        poster={base + 'videos/' + v.poster}
-                        src={base + 'videos/' + v.file}
-                      ></video>
+                    <article class="video-card">
+                      <div class="video-frame">
+                        <video
+                          controls
+                          preload="metadata"
+                          playsinline
+                          poster={base + 'videos/' + v.poster}
+                          src={base + 'videos/' + v.file}
+                        ></video>
+                      </div>
                       <div class="card-body">
-                        <h3>{v.title}</h3>
+                        <h4>{v.title}</h4>
                         {v.description && <p>{v.description}</p>}
                       </div>
                     </article>
@@ -833,13 +831,13 @@ const ld = {
                   return null;
                 })}
               </div>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </section>
 
       <!-- ================================================================
-           SECTION INSTAGRAM : Aperçu visuel + QR code + lien direct
+           3. SECTION INSTAGRAM : Aperçu visuel + QR code + lien direct
            ================================================================ -->
       {instaCards.length > 0 && (
         <section id="instagram" class="band band--alabaster">
@@ -857,10 +855,14 @@ const ld = {
                 return (
                   <article class="insta-card">
                     <div class="insta-preview-strip">
-                      {c.previews.map((img, i) => (
+                      {c.previews.map((img) => (
                         <img
-                          src={base + img}
-                          alt={`Aperçu Instagram de ${c.name} ${i + 1}`}
+                          src={base + img.src}
+                          alt={img.alt}
+                          data-lightbox
+                          data-lightbox-src={base + img.src}
+                          data-lightbox-caption={img.alt}
+                          data-lightbox-group={`insta-${c.name.toLowerCase()}`}
                           loading="lazy"
                         />
                       ))}
@@ -889,7 +891,7 @@ const ld = {
       )}
 
       <!-- ================================================================
-           SECTION CONTACT : Coordonnées + Formulaire chaleureux
+           4. SECTION CONTACT : Coordonnées, Certifications ACACED/TAV & Formulaire
            ================================================================ -->
       <section id="contact" class="band band--sand">
         <div class="band-inner">
@@ -934,15 +936,33 @@ const ld = {
                         <circle cx="12" cy="10" r="3" />
                       </svg>
                     </span>
-                    <span>Auvergne-Rhône-Alpes · {settings.address}</span>
+                    <span>{settings.address}</span>
                   </li>
                 )}
               </ul>
 
-              <div class="trust-badges">
-                <span class="badge badge--olive">Membre RRCF</span>
-                <span class="badge badge--olive">Titulaire ACACED</span>
-                <span class="badge badge--olive">Affixe FCI · SCC</span>
+              <div class="certifications-box">
+                <span class="certifications-label">Certifications &amp; réassurance</span>
+                <div
+                  class="certifications-banner"
+                  data-lightbox
+                  data-lightbox-src={base + 'images/logos/acaced-tav.jpg'}
+                  data-lightbox-caption="Formations certifiées Société Centrale Canine : ACACED Chien & TAV (Transport d'Animaux Vivants)"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Agrandir les certifications ACACED Chien et TAV"
+                >
+                  <img
+                    src={base + 'images/logos/acaced-tav.jpg'}
+                    alt="Certifications Société Centrale Canine — ACACED Chien et TAV (Transport d'Animaux Vivants)"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="trust-badges">
+                  <span class="badge badge--olive">Membre RRCF</span>
+                  <span class="badge badge--olive">Affixe FCI · SCC</span>
+                  <span class="badge badge--olive">ACACED &amp; TAV</span>
+                </div>
               </div>
             </div>
 
@@ -1003,97 +1023,14 @@ const ld = {
       </section>
     </main>
 
-    <!-- ================================================================
-         PIED DE PAGE : Liens officiels RRCF, SCC & Mentions légales / Médiateur
-         ================================================================ -->
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <h3>{settings.title}</h3>
-          <p>{settings.tagline}</p>
-          {settings.motto && <p class="footer-motto">{`«\u00A0${settings.motto}\u00A0»`}</p>}
-        </div>
-
-        <div class="footer-col">
-          <h4>Organismes &amp; Standard</h4>
-          <ul class="footer-links">
-            <li>
-              <a href="https://www.rrcf.fr/" target="_blank" rel="noopener noreferrer">
-                RRCF — Rhodesian Ridgeback Club de France
-                <span class="link-sub">Club officiel de race affilié à la SCC</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.centrale-canine.fr/" target="_blank" rel="noopener noreferrer">
-                SCC — Société Centrale Canine
-                <span class="link-sub">Livre des Origines Français (LOF)</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.fci.be/fr/nomenclature/RHODESIAN-RIDGEBACK-146.html" target="_blank" rel="noopener noreferrer">
-                Standard FCI n° 146
-                <span class="link-sub">Fédération Cynologique Internationale</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Informations réglementaires</h4>
-          <ul class="footer-links">
-            <li>
-              <a href="#mentions-legales" id="open-legal-link">
-                Mentions légales &amp; confidentialité
-                <span class="link-sub">Éditeur, hébergement &amp; RGPD</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://mediavet.net/" target="_blank" rel="noopener noreferrer">
-                Médiateur de la consommation (MEDIAVET)
-                <span class="link-sub">Articles L.612-1 et s. du Code de la consommation</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <details id="mentions-legales" class="legal-details">
-        <summary>Afficher les mentions légales &amp; informations de médiation</summary>
-        <div class="legal-box">
-          <div>
-            <strong>Éditeur du site</strong><br />
-            Élevage familial <strong>{settings.title}</strong> — Rhodesian Ridgeback (Affixe FCI / SCC, titulaire de l'ACACED, membre du RRCF).<br />
-            Contact : <a href={'mailto:' + settings.email}>{settings.email}</a> · {settings.phone}.
-          </div>
-          <div>
-            <strong>Médiation de la consommation</strong><br />
-            Conformément aux articles L.612-1 et suivants du Code de la consommation, tout acquéreur dispose du droit de recourir gratuitement à un médiateur de la consommation en vue de la résolution amiable d'un litige (<a href="https://mediavet.net/" target="_blank" rel="noopener noreferrer">MEDIAVET — Convention de médiation de la filière canine</a>).
-          </div>
-          <div>
-            <strong>Hébergement &amp; données personnelles</strong><br />
-            Site statique hébergé sur GitHub Pages (GitHub, Inc.). Aucun traceur publicitaire n'est déposé ; les informations transmises par e-mail servent uniquement à répondre à votre demande.
-          </div>
-        </div>
-      </details>
-
-      <div class="footer-bottom">
-        © {new Date().getFullYear()} {settings.title} — Élevage familial de Rhodesian Ridgeback · Tous droits réservés
-      </div>
-    </footer>
+    <Footer />
+    <Lightbox />
 
     <script is:inline>
       (() => {
         const form = document.getElementById('contact-form');
         const feedback = document.getElementById('contact-feedback');
         const copyBtn = document.getElementById('copy-email-btn');
-        const legalLink = document.getElementById('open-legal-link');
-        const legalDetails = document.getElementById('mentions-legales');
-
-        if (legalLink && legalDetails) {
-          legalLink.addEventListener('click', () => {
-            legalDetails.open = true;
-          });
-        }
 
         if (form) {
           form.addEventListener('submit', (e) => {
@@ -1102,7 +1039,7 @@ const ld = {
             const name = form.querySelector('#contact-name')?.value.trim() || '';
             const email = form.querySelector('#contact-email')?.value.trim() || '';
             const phone = form.querySelector('#contact-phone')?.value.trim() || '';
-            const subject = form.querySelector('#contact-subject')?.value || 'Contact site Madd\'ifa Njalo';
+            const subject = form.querySelector('#contact-subject')?.value || "Contact site Madd'ifa Njalo";
             const message = form.querySelector('#contact-message')?.value.trim() || '';
 
             const bodyLines = [

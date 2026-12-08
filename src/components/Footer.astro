@@ -1,0 +1,135 @@
+---
+import settings from '../data/settings.json';
+
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+
+const officialLogos = [
+  {
+    name: 'RRCF — Rhodesian Ridgeback Club de France',
+    short: 'RRCF',
+    href: 'https://www.centrale-canine.fr/rhodesian-ridgeback-club-de-france',
+    img: 'images/logos/rrcf.jpg',
+  },
+  {
+    name: 'SCC — Société Centrale Canine',
+    short: 'SCC',
+    href: 'https://www.centrale-canine.fr/',
+    img: 'images/logos/scc.jpg',
+  },
+  {
+    name: 'FCI — Fédération Cynologique Internationale',
+    short: 'FCI',
+    href: 'https://www.fci.be/fr/',
+    img: 'images/logos/fci.jpg',
+  },
+];
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3>{settings.title}</h3>
+      <p>{settings.tagline}</p>
+      {settings.motto && <p class="footer-motto">{`«\u00A0${settings.motto}\u00A0»`}</p>}
+      <p class="footer-location">{settings.address}</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Organismes &amp; Standard FCI n° 146</h4>
+      <div class="footer-logos">
+        {officialLogos.map((logo) => (
+          <a
+            class="footer-logo-card"
+            href={logo.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={logo.name}
+            aria-label={logo.name}
+          >
+            <img src={base + logo.img} alt={logo.name} loading="lazy" />
+          </a>
+        ))}
+      </div>
+      <ul class="footer-links">
+        <li>
+          <a href="https://www.centrale-canine.fr/rhodesian-ridgeback-club-de-france" target="_blank" rel="noopener noreferrer">
+            RRCF — Rhodesian Ridgeback Club de France
+          </a>
+        </li>
+        <li>
+          <a href="https://www.centrale-canine.fr/" target="_blank" rel="noopener noreferrer">
+            SCC — Société Centrale Canine
+          </a>
+        </li>
+        <li>
+          <a href="https://www.fci.be/fr/" target="_blank" rel="noopener noreferrer">
+            FCI — Fédération Cynologique Internationale
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Documents &amp; Mentions réglementaires</h4>
+      <ul class="footer-links">
+        <li>
+          <a href={base + 'documents/standard/Standard_Rhodesian_Ridgeback_FCI-fr.pdf'} target="_blank" rel="noopener noreferrer">
+            Standard FCI n° 146 — Français (PDF)
+          </a>
+        </li>
+        <li>
+          <a href={base + 'documents/standard/Standard_Rhodesian_Ridgeback_FCI-en.pdf'} target="_blank" rel="noopener noreferrer">
+            Standard FCI n° 146 — English (PDF)
+          </a>
+        </li>
+        <li>
+          <a href="#mentions-legales" id="open-legal-link">
+            Mentions légales &amp; confidentialité
+          </a>
+        </li>
+        <li>
+          <a href="https://mediavet.net/" target="_blank" rel="noopener noreferrer">
+            Médiateur de la consommation (MEDIAVET)
+            <span class="link-sub">Articles L.612-1 et s. du Code de la consommation</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <details id="mentions-legales" class="legal-details">
+    <summary>Afficher les mentions légales &amp; informations de médiation</summary>
+    <div class="legal-box">
+      <div>
+        <strong>Éditeur du site</strong><br />
+        Élevage familial <strong>{settings.title}</strong> — Rhodesian Ridgeback ({settings.address}).<br />
+        Titulaire ACACED &amp; TAV, affixe FCI / SCC, membre du RRCF.<br />
+        Contact : <a href={'mailto:' + settings.email}>{settings.email}</a> · {settings.phone}.
+      </div>
+      <div>
+        <strong>Médiation de la consommation</strong><br />
+        Conformément aux articles L.612-1 et suivants du Code de la consommation, tout acquéreur dispose du droit de recourir gratuitement à un médiateur de la consommation en vue de la résolution amiable d'un litige (<a href="https://mediavet.net/" target="_blank" rel="noopener noreferrer">MEDIAVET — Convention de médiation de la filière canine</a>).
+      </div>
+      <div>
+        <strong>Hébergement &amp; données personnelles</strong><br />
+        Site statique hébergé sur GitHub Pages (GitHub, Inc.). Aucun traceur publicitaire n'est déposé ; les informations transmises par e-mail servent uniquement à répondre à votre demande.
+      </div>
+    </div>
+  </details>
+
+  <div class="footer-bottom">
+    © {new Date().getFullYear()} {settings.title} — Élevage familial de Rhodesian Ridgeback · {settings.address}
+  </div>
+</footer>
+
+<script is:inline>
+  (() => {
+    const legalLink = document.getElementById('open-legal-link');
+    const legalDetails = document.getElementById('mentions-legales');
+    if (legalLink && legalDetails) {
+      legalLink.addEventListener('click', () => {
+        legalDetails.open = true;
+      });
+    }
+  })();
+</script>

@@ -3,8 +3,9 @@
  *
  * Pour ajouter un futur chien :
  * 1. Créer son dossier dans `public/images/chiens/<slug>/` (avec un sous-dossier `galerie/`).
- * 2. Ajouter son objet dans le tableau `DOGS` ci-dessous (catégorie : 'males' | 'femelles' | 'en-memoire').
- *    La navigation hiérarchisée et les sections de la page s'actualisent automatiquement.
+ * 2. Déposer son pédigrée PDF éventuel dans `public/documents/pedigrees/`.
+ * 3. Ajouter son objet dans le tableau `DOGS` ci-dessous (catégorie : 'males' | 'femelles' | 'en-memoire').
+ *    La navigation hiérarchisée et la page /nos-chiens s'actualisent automatiquement.
  */
 
 export const DOG_CATEGORIES = [
@@ -42,23 +43,23 @@ export const DOGS = [
     inMemory: false,
     folder: 'images/chiens/nyangoma-i-am-urus',
     portrait: 'portrait.jpg',
-    portraitPosition: 'center 22%',
+    portraitPosition: 'center 20%',
     gallery: [
-      { file: 'galerie/01-portrait.jpg', alt: 'Portrait de Nyangoma I am Urus' },
-      { file: 'galerie/02-prairie.jpg', alt: 'Nyangoma I am Urus dans la prairie' },
-      { file: 'galerie/03-podium-championnat-france.jpg', alt: 'Nyangoma I am Urus sur le podium du Championnat de France' },
-      { file: 'galerie/04-chiot-valise.jpg', alt: 'Nyangoma I am Urus chiot' },
-      { file: 'galerie/05-profil-nature.jpg', alt: 'Profil de Nyangoma I am Urus en pleine nature' },
-      { file: 'galerie/06-regard-foret.jpg', alt: 'Nyangoma I am Urus en lisière de forêt' },
-      { file: 'galerie/07-podium-luxembourg.jpg', alt: 'Nyangoma I am Urus sur le podium au Luxembourg' },
-      { file: 'galerie/08-ring-allure.jpg', alt: 'Nyangoma I am Urus aux allures en exposition' },
+      { file: 'galerie/01-portrait.jpg', alt: 'Portrait de Nyangoma I am Urus', position: 'center 20%' },
+      { file: 'galerie/02-prairie.jpg', alt: 'Nyangoma I am Urus dans la prairie', position: 'center 25%' },
+      { file: 'galerie/03-podium-championnat-france.jpg', alt: 'Nyangoma I am Urus sur le podium du Championnat de France', position: 'center 22%' },
+      { file: 'galerie/04-chiot-valise.jpg', alt: 'Nyangoma I am Urus chiot', position: 'center 22%' },
+      { file: 'galerie/05-profil-nature.jpg', alt: 'Profil de Nyangoma I am Urus en pleine nature', position: 'center 42%' },
+      { file: 'galerie/06-regard-foret.jpg', alt: 'Nyangoma I am Urus en lisière de forêt', position: 'center 28%' },
+      { file: 'galerie/07-podium-luxembourg.jpg', alt: 'Nyangoma I am Urus sur le podium au Luxembourg', position: 'center 28%' },
+      { file: 'galerie/08-ring-allure.jpg', alt: 'Nyangoma I am Urus aux allures en exposition', position: 'center 42%' },
     ],
     instagram: 'https://www.instagram.com/nyangoma_i_am_urus',
     bio: '',
     lof: {
       number: 'LOF 10106/1050',
       chip: '',
-      confirmed: null, // true | false | null (à compléter à l'Étape 3)
+      confirmed: null,
       confirmationDate: '',
       confirmationPdf: null,
     },
@@ -69,7 +70,7 @@ export const DOGS = [
       country: '',
       sire: '',
       dam: '',
-      pdf: 'pedigree.pdf',
+      pdf: 'documents/pedigrees/nyangoma-i-am-urus-lof-10106-1050.pdf',
       externalUrl: '',
     },
     health: {
@@ -103,13 +104,13 @@ export const DOGS = [
     inMemory: false,
     folder: 'images/chiens/rijstone-stardust-dream-athena',
     portrait: 'portrait.jpg',
-    portraitPosition: 'center 26%',
+    portraitPosition: 'center 24%',
     gallery: [
-      { file: 'galerie/01-exposition.jpg', alt: 'Rijstone Stardust Dream Athéna en exposition' },
-      { file: 'galerie/02-duo-maison.jpg', alt: 'Athéna et Urus à la maison' },
-      { file: 'galerie/03-portrait-douceur.jpg', alt: 'Portrait de Rijstone Stardust Dream Athéna' },
-      { file: 'galerie/04-sieste-canape.jpg', alt: 'Sieste complice sur le canapé' },
-      { file: 'galerie/05-duo-exterieur.jpg', alt: 'Athéna et Urus ensemble en extérieur' },
+      { file: 'galerie/01-exposition.jpg', alt: 'Rijstone Stardust Dream Athéna en exposition', position: 'center 28%' },
+      { file: 'galerie/02-duo-maison.jpg', alt: 'Athéna et Urus à la maison', position: 'center 35%' },
+      { file: 'galerie/03-portrait-douceur.jpg', alt: 'Portrait de Rijstone Stardust Dream Athéna', position: 'center 32%' },
+      { file: 'galerie/04-sieste-canape.jpg', alt: 'Sieste complice sur le canapé', position: 'center 38%' },
+      { file: 'galerie/05-duo-exterieur.jpg', alt: 'Athéna et Urus ensemble en extérieur', position: 'center 26%' },
     ],
     instagram: 'https://www.instagram.com/rijstone_stardust_dream_athena',
     bio: '',
@@ -127,7 +128,7 @@ export const DOGS = [
       country: '',
       sire: '',
       dam: '',
-      pdf: 'pedigree.pdf',
+      pdf: 'documents/pedigrees/rijstone-stardust-dream-athena-ankc-3100499721.pdf',
       externalUrl: '',
     },
     health: {
@@ -161,15 +162,15 @@ export const DOGS = [
     inMemory: true,
     folder: 'images/chiens/akono-nayoma-fajua-kemi-maddy',
     portrait: 'portrait.jpg',
-    portraitPosition: 'center 25%',
+    portraitPosition: 'center 24%',
     gallery: [
-      { file: 'galerie/01-mer-complicite.jpg', alt: 'Maddy au bord de la mer' },
-      { file: 'galerie/02-herbe-paquerettes.jpg', alt: 'Maddy allongée dans l’herbe fleurie' },
-      { file: 'galerie/03-sieste-chiot.jpg', alt: 'Moment de repos tout en douceur' },
-      { file: 'galerie/04-regard-doux.jpg', alt: 'Regard tendre de Maddy' },
-      { file: 'galerie/05-soleil.jpg', alt: 'Maddy au soleil' },
-      { file: 'galerie/06-tendresse-enfant.jpg', alt: 'Maddy auprès d’un enfant' },
-      { file: 'galerie/07-coin-du-feu.jpg', alt: 'Maddy au coin du feu' },
+      { file: 'galerie/01-mer-complicite.jpg', alt: 'Maddy au bord de la mer', position: 'center 20%' },
+      { file: 'galerie/02-herbe-paquerettes.jpg', alt: 'Maddy allongée dans l’herbe fleurie', position: 'center 48%' },
+      { file: 'galerie/03-sieste-chiot.jpg', alt: 'Moment de repos tout en douceur', position: 'center 42%' },
+      { file: 'galerie/04-regard-doux.jpg', alt: 'Regard tendre de Maddy', position: 'center 18%' },
+      { file: 'galerie/05-soleil.jpg', alt: 'Maddy au soleil', position: 'center 24%' },
+      { file: 'galerie/06-tendresse-enfant.jpg', alt: 'Maddy auprès des enfants', position: 'center 24%' },
+      { file: 'galerie/07-coin-du-feu.jpg', alt: 'Maddy au coin du feu', position: 'center 36%' },
     ],
     instagram: '',
     bio: "Chienne de cœur et fondatrice de notre histoire, dont l'empreinte vit à travers le nom Madd'ifa Njalo.",
@@ -187,8 +188,7 @@ export const DOGS = [
       country: '',
       sire: '',
       dam: '',
-      pdf: null, // Pédigrée non encore déposé : état discret « à venir »
-      pendingLabel: 'Pédigrée à venir',
+      pdf: 'documents/pedigrees/akono-nayoma-fajua-kemi-maddy-pedigree.pdf',
       externalUrl: '',
     },
     health: {
@@ -212,19 +212,20 @@ export const DOGS = [
 ];
 
 /**
- * Portées de l'élevage (utilisé par le menu « Chiots / Portées » et la section dédiée).
+ * Portées de l'élevage (utilisé par le menu « Chiots / Portées » et la page /chiots).
  */
 export const LITTERS = [
   {
     slug: 'prochaine-portee',
     label: 'Prochaine portée',
     anchor: 'portee-prochaine-portee',
-    status: 'a-venir',
-    statusLabel: 'À venir',
+    status: 'en-reflexion',
+    statusLabel: 'Projet d’élevage',
     sireSlug: null,
     damSlug: null,
     expectedPeriod: '',
-    summary: 'Nos futurs projets de portée seront présentés ici dès leur confirmation.',
+    summary:
+      "Chaque mariage est mûrement réfléchi dans le respect du standard originel, de la santé et du tempérament familial. N'hésitez pas à nous écrire pour faire connaissance en amont.",
   },
 ];
 
@@ -240,4 +241,10 @@ export function getDogMediaUrl(base, dog, relativeFile) {
   if (!relativeFile) return null;
   const normalizedBase = base.endsWith('/') ? base : `${base}/`;
   return `${normalizedBase}${dog.folder}/${relativeFile}`;
+}
+
+export function getPublicAssetUrl(base, publicRelativePath) {
+  if (!publicRelativePath) return null;
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  return `${normalizedBase}${publicRelativePath.replace(/^\/+/, '')}`;
 }

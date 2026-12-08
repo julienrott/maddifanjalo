@@ -1,0 +1,167 @@
+---
+import '../styles/theme.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import Lightbox from '../components/Lightbox.astro';
+import settings from '../data/settings.json';
+import { DOG_CATEGORIES, getDogsByCategory, getDogMediaUrl, getPublicAssetUrl } from '../data/dogs.js';
+
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const siteUrl = 'https://maddifanjalo.fr';
+
+const dogGroups = DOG_CATEGORIES.map((category) => ({
+  ...category,
+  dogs: getDogsByCategory(category.id),
+}));
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nos Chiens — {settings.title}</title>
+    <meta name="description" content={`Découvrez les Rhodesian Ridgebacks de l'élevage familial ${settings.title} : mâles, femelles et hommage à notre fondatrice Maddy.`} />
+    <link rel="canonical" href={siteUrl + '/nos-chiens/'} />
+    <link rel="icon" type="image/png" href={base + 'images/logo.png'} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    />
+  </head>
+  <body>
+    <Navbar currentPage="nos-chiens" />
+
+    <header class="page-hero">
+      <div class="page-hero-inner">
+        <span class="eyebrow">La famille Rhodesian Ridgeback</span>
+        <h1>Nos Chiens</h1>
+        <p>
+          Nos compagnons vivent à la maison, au cœur de notre foyer à {settings.address}. Retrouvez nos mâles, nos femelles ainsi que notre hommage à Maddy, fondatrice de Madd'ifa Njalo.
+        </p>
+        <div class="page-pills">
+          {dogGroups.map((group) => (
+            <a class="page-pill" href={`#${group.anchor}`}>
+              <span>{group.label}</span>
+              <span class="badge badge--olive">{group.dogs.length}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </header>
+
+    <main>
+      {dogGroups.map((group, idx) => (
+        <section id={group.anchor} class:list={['band', idx % 2 === 0 ? 'band--alabaster' : 'band--sand']}>
+          <div class="band-inner">
+            <div class="dog-category-heading">
+              <h2>{group.label}</h2>
+              <span class="badge badge--olive">{group.dogs.length}</span>
+            </div>
+
+            <div class="dogs-showcase-list">
+              {group.dogs.map((dog) => {
+                const portraitUrl = getDogMediaUrl(base, dog, dog.portrait);
+                const pedigreeUrl = getPublicAssetUrl(base, dog.pedigree?.pdf);
+                return (
+                  <article id={`chien-${dog.slug}`} class:list={['dog-showcase-card', dog.inMemory && 'dog-showcase-card--memory']}>
+                    {portraitUrl && (
+                      <div
+                        class="dog-showcase-portrait"
+                        data-lightbox
+                        data-lightbox-src={portraitUrl}
+                        data-lightbox-caption={dog.name}
+                        data-lightbox-group={`dog-${dog.slug}`}
+                        tabindex="0"
+                        role="button"
+                        aria-label={`Agrandir le portrait de ${dog.name}`}
+                      >
+                        <img
+                          src={portraitUrl}
+                          alt={`Portrait de ${dog.name}`}
+                          style={`object-position: ${dog.portraitPosition || 'center 25%'};`}
+                          loading="lazy"
+                        />
+                      </div>
+                    )}
+
+                    <div class="dog-showcase-body">
+                      <div class="dog-card-top">
+                        <span class:list={['badge', dog.inMemory ? 'badge--olive' : 'badge--terracotta']}>
+                          {dog.role} {dog.sexSymbol}
+                        </span>
+                        <span class="dog-card-meta">
+                          Né{dog.sex === 'female' ? 'e' : ''} le {dog.birthDateDisplay}
+                        </span>
+                      </div>
+
+                      <h3>{dog.name}</h3>
+                      {dog.lof?.number && (
+                        <p class="dog-card-meta">Inscription : <strong>{dog.lof.number}</strong></p>
+                      )}
+                      {dog.bio && <p class="dog-card-bio">{dog.bio}</p>}
+
+                      <div class="dog-showcase-actions">
+                        {pedigreeUrl && (
+                          <a
+                            class="btn-outline"
+                            href={pedigreeUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Consulter le Pédigrée (PDF)
+                          </a>
+                        )}
+                        {dog.instagram && (
+                          <a
+                            class="btn-olive-outline"
+                            href={dog.instagram}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Instagram @{dog.instagram.split('/').filter(Boolean).pop()}
+                          </a>
+                        )}
+                      </div>
+
+                      {dog.gallery.length > 0 && (
+                        <div class="dog-mini-gallery" aria-label={`Galerie photo de ${dog.name}`}>
+                          {dog.gallery.map((item) => {
+                            const photoUrl = getDogMediaUrl(base, dog, item.file);
+                            return (
+                              <a
+                                class="dog-mini-thumb"
+                                href={photoUrl}
+                                data-lightbox
+                                data-lightbox-src={photoUrl}
+                                data-lightbox-caption={item.alt}
+                                data-lightbox-group={`dog-${dog.slug}`}
+                                aria-label={`Agrandir : ${item.alt}`}
+                              >
+                                <img
+                                  src={photoUrl}
+                                  alt={item.alt}
+                                  style={`object-position: ${item.position || 'center 25%'};`}
+                                  loading="lazy"
+                                />
+                              </a>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      ))}
+    </main>
+
+    <Footer />
+    <Lightbox />
+  </body>
+</html>

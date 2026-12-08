@@ -1,0 +1,81 @@
+---
+import '../styles/theme.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import Lightbox from '../components/Lightbox.astro';
+import settings from '../data/settings.json';
+import { LITTERS } from '../data/dogs.js';
+
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const siteUrl = 'https://maddifanjalo.fr';
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chiots &amp; Portées — {settings.title}</title>
+    <meta name="description" content={`Projets de portées et chiots Rhodesian Ridgeback de l'élevage familial ${settings.title} à ${settings.address}.`} />
+    <link rel="canonical" href={siteUrl + '/chiots/'} />
+    <link rel="icon" type="image/png" href={base + 'images/logo.png'} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    />
+  </head>
+  <body>
+    <Navbar currentPage="chiots" />
+
+    <header class="page-hero">
+      <div class="page-hero-inner">
+        <span class="eyebrow">L'avenir de l'élevage</span>
+        <h1>Chiots / Portées</h1>
+        <p>
+          Nous avançons pas à pas, sans précipitation, en privilégiant l'équilibre, la santé et le respect du standard originel FCI n° 146.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section class="band band--sand">
+        <div class="band-inner">
+          {LITTERS.map((litter) => (
+            <article id={litter.anchor} class="litter-card">
+              <span class="badge badge--olive">{litter.statusLabel}</span>
+              <h2>{litter.label}</h2>
+              <p>{litter.summary}</p>
+              <a class="btn-primary" href={base + '#contact'}>Nous contacter pour échanger</a>
+            </article>
+          ))}
+
+          <div class="commitments-grid">
+            <article class="commitment-card">
+              <h3>Élevés au cœur du foyer</h3>
+              <p>
+                Nos chiens partagent notre quotidien en famille à {settings.address}, habitués aux bruits de la maison, aux enfants et aux découvertes en douceur.
+              </p>
+            </article>
+            <article class="commitment-card">
+              <h3>Rencontrer les parents</h3>
+              <p>
+                Avant tout projet d'adoption, nous prenons le temps de vous accueillir pour approcher nos chiens et ressentir leur vrai tempérament.
+              </p>
+            </article>
+            <article class="commitment-card">
+              <h3>Cadre sérieux &amp; officiel</h3>
+              <p>
+                Affixe FCI / SCC, membre du RRCF, titulaire des certifications ACACED Chien et TAV (Transport d'Animaux Vivants).
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+    <Lightbox />
+  </body>
+</html>

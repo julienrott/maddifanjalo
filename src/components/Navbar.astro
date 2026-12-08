@@ -1,6 +1,18 @@
 ---
 import { DOG_CATEGORIES, LITTERS, getDogsByCategory } from '../data/dogs.js';
 
+interface Props {
+  currentPage?: 'accueil' | 'nos-chiens' | 'chiots';
+}
+
+const { currentPage = 'accueil' } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const isHome = currentPage === 'accueil';
+
+const homeAnchor = (hash: string) => (isHome ? `#${hash}` : `${base}#${hash}`);
+const dogsUrl = (hash = '') => `${base}nos-chiens/${hash ? '#' + hash : ''}`;
+const littersUrl = (hash = '') => `${base}chiots/${hash ? '#' + hash : ''}`;
+
 const groupedDogs = DOG_CATEGORIES.map((category) => ({
   ...category,
   dogs: getDogsByCategory(category.id),
@@ -9,13 +21,15 @@ const groupedDogs = DOG_CATEGORIES.map((category) => ({
 
 <nav class="site-nav" aria-label="Navigation principale">
   <div class="site-nav-bar">
-    <a class="nav-link" href="#accueil">Accueil</a>
-    <a class="nav-link" href="#a-propos">À propos</a>
+    <a class:list={['nav-link', currentPage === 'accueil' && 'is-active']} href={isHome ? '#accueil' : base}>
+      Accueil
+    </a>
+    <a class="nav-link" href={homeAnchor('a-propos')}>À propos</a>
 
     <div class="nav-dropdown" data-dropdown>
       <button
         type="button"
-        class="nav-link nav-trigger"
+        class:list={['nav-link nav-trigger', currentPage === 'nos-chiens' && 'is-active']}
         aria-expanded="false"
         aria-haspopup="true"
       >
@@ -26,17 +40,17 @@ const groupedDogs = DOG_CATEGORIES.map((category) => ({
       </button>
 
       <div class="nav-menu nav-menu--dogs" role="menu">
-        <a class="nav-menu-all" href="#nos-chiens" role="menuitem">Tous nos chiens</a>
+        <a class="nav-menu-all" href={dogsUrl()} role="menuitem">Tous nos chiens</a>
         <div class="nav-menu-groups">
           {groupedDogs.map((group) => (
             <div class="nav-menu-group">
-              <a class="nav-group-title" href={`#${group.anchor}`} role="menuitem">
+              <a class="nav-group-title" href={dogsUrl(group.anchor)} role="menuitem">
                 {group.label}
               </a>
               <ul class="nav-group-list">
                 {group.dogs.map((dog) => (
                   <li>
-                    <a class="nav-sublink" href={`#chien-${dog.slug}`} role="menuitem">
+                    <a class="nav-sublink" href={dogsUrl(`chien-${dog.slug}`)} role="menuitem">
                       <span class="nav-sublink-name">
                         {dog.name}
                         <span class="nav-sex" aria-hidden="true">{dog.sexSymbol}</span>
@@ -57,7 +71,7 @@ const groupedDogs = DOG_CATEGORIES.map((category) => ({
     <div class="nav-dropdown" data-dropdown>
       <button
         type="button"
-        class="nav-link nav-trigger"
+        class:list={['nav-link nav-trigger', currentPage === 'chiots' && 'is-active']}
         aria-expanded="false"
         aria-haspopup="true"
       >
@@ -68,11 +82,11 @@ const groupedDogs = DOG_CATEGORIES.map((category) => ({
       </button>
 
       <div class="nav-menu nav-menu--litters" role="menu">
-        <a class="nav-menu-all" href="#portees" role="menuitem">Chiots &amp; Portées</a>
+        <a class="nav-menu-all" href={littersUrl()} role="menuitem">Chiots &amp; Portées</a>
         <ul class="nav-group-list">
           {LITTERS.map((litter) => (
             <li>
-              <a class="nav-sublink" href={`#${litter.anchor}`} role="menuitem">
+              <a class="nav-sublink" href={littersUrl(litter.anchor)} role="menuitem">
                 <span class="nav-sublink-row">
                   <span class="nav-sublink-name">{litter.label}</span>
                   <span class="nav-pill">{litter.statusLabel}</span>
@@ -85,9 +99,9 @@ const groupedDogs = DOG_CATEGORIES.map((category) => ({
       </div>
     </div>
 
-    <a class="nav-link" href="#vie-quotidienne">Vie quotidienne</a>
-    <a class="nav-link" href="#instagram">Instagram</a>
-    <a class="nav-link" href="#contact">Contact</a>
+    <a class="nav-link" href={homeAnchor('vie-quotidienne')}>Vie quotidienne</a>
+    <a class="nav-link" href={homeAnchor('instagram')}>Instagram</a>
+    <a class="nav-link" href={homeAnchor('contact')}>Contact</a>
   </div>
 </nav>
 
@@ -106,7 +120,7 @@ const groupedDogs = DOG_CATEGORIES.map((category) => ({
     transition: background-color 0.22s ease, box-shadow 0.22s ease;
   }
   .site-nav.is-stuck {
-    background: rgba(252, 251, 249, 0.90);
+    background: rgba(252, 251, 249, 0.92);
     box-shadow: 0 10px 30px rgba(35, 31, 30, 0.11);
   }
 
@@ -125,7 +139,7 @@ const groupedDogs = DOG_CATEGORIES.map((category) => ({
     display: inline-flex;
     align-items: center;
     gap: 0.32rem;
-    padding: 0.28rem 0.42rem;
+    padding: 0.28rem 0.46rem;
     border-radius: 8px;
     color: var(--text);
     text-decoration: none;
@@ -138,6 +152,10 @@ const groupedDogs = DOG_CATEGORIES.map((category) => ({
     border: 0;
     cursor: pointer;
     transition: color 0.18s ease, background-color 0.18s ease;
+  }
+  .nav-link.is-active {
+    color: var(--accent);
+    font-weight: 600;
   }
   .nav-link:hover,
   .nav-link:focus-visible,
@@ -160,7 +178,6 @@ const groupedDogs = DOG_CATEGORIES.map((category) => ({
     position: relative;
   }
 
-  /* Pont invisible pour éviter la fermeture au survol entre le bouton et le menu */
   .nav-dropdown::after {
     content: '';
     position: absolute;
@@ -186,7 +203,7 @@ const groupedDogs = DOG_CATEGORIES.map((category) => ({
     min-width: 280px;
     padding: 0.9rem;
     border-radius: 16px;
-    background: rgba(252, 251, 249, 0.96);
+    background: rgba(252, 251, 249, 0.97);
     backdrop-filter: blur(18px) saturate(140%);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
     border: 1px solid rgba(35, 31, 30, 0.11);
@@ -203,7 +220,7 @@ const groupedDogs = DOG_CATEGORIES.map((category) => ({
     min-width: 320px;
   }
   .nav-menu--litters {
-    min-width: 290px;
+    min-width: 300px;
   }
 
   .nav-dropdown.open-up .nav-menu {
@@ -373,8 +390,6 @@ const groupedDogs = DOG_CATEGORIES.map((category) => ({
 
     const updateDirection = (dd) => {
       const rect = nav.getBoundingClientRect();
-      // Si la barre est dans la moitié inférieure de l'écran (ex. bas du hero à y=0),
-      // le menu déroulant s'ouvre vers le haut pour rester 100 % visible.
       dd.classList.toggle('open-up', rect.top > window.innerHeight * 0.48);
     };
 
@@ -407,7 +422,6 @@ const groupedDogs = DOG_CATEGORIES.map((category) => ({
         if (isOpen && isPinned) {
           closeAll();
         } else {
-          // Si ouvert uniquement par survol, le clic l'épingle au lieu de le refermer
           openDropdown(dd, true);
         }
       });
