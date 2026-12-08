@@ -1197,8 +1197,22 @@ const ld = {
               let endpoint = '';
               let payload = {};
 
-              if (customEndpoint) {
-                // Endpoint Formspree ou endpoint personnalisé
+              if (web3formsKey) {
+                // Priorité 1 : Web3Forms configuré avec la clé d'accès dans settings.json
+                endpoint = 'https://api.web3forms.com/submit';
+                payload = {
+                  access_key: web3formsKey,
+                  subject: `[Madd'ifa Njalo] ${subject}`,
+                  from_name: "Site Madd'ifa Njalo",
+                  name,
+                  email,
+                  telephone: phone || 'Non renseigné',
+                  sujet: subject,
+                  message,
+                  botcheck: false,
+                };
+              } else if (customEndpoint) {
+                // Priorité 2 : Endpoint Formspree ou endpoint personnalisé
                 endpoint = customEndpoint;
                 payload = {
                   name,
@@ -1207,20 +1221,8 @@ const ld = {
                   _subject: `[Madd'ifa Njalo] ${subject}`,
                   message,
                 };
-              } else if (web3formsKey) {
-                // Endpoint Web3Forms configuré avec access_key
-                endpoint = 'https://api.web3forms.com/submit';
-                payload = {
-                  access_key: web3formsKey,
-                  from_name: name,
-                  name,
-                  email,
-                  telephone: phone || 'Non renseigné',
-                  subject: `[Madd'ifa Njalo] ${subject}`,
-                  message,
-                };
               } else {
-                // Endpoint FormSubmit AJAX direct (adresse littérale sans encodage %40)
+                // Priorité 3 : Fallback FormSubmit AJAX direct
                 endpoint = `https://formsubmit.co/ajax/${to}`;
                 payload = {
                   name,
