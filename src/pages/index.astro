@@ -103,13 +103,13 @@ const dailyMoments = [
   },
   {
     image: 'images/photos/chiot.jpg',
-    title: "Chiot Madd'ifa Njalo",
+    title: 'Mini Nyangoma I am Urus',
     format: 'portrait',
     position: 'center 22%',
   },
   {
     image: 'images/photos/expo_stand.jpg',
-    title: "Exposition canine — stand Madd'ifa Njalo",
+    title: "La team Madd'ifa Njalo",
     format: 'square',
     position: 'center 24%',
   },
@@ -922,7 +922,9 @@ const ld = {
                       <path d="m22 7-10 6L2 7" />
                     </svg>
                   </span>
-                  <a href={'mailto:' + settings.email}>{settings.email}</a>
+                  <a href="mailto:maddifa.njalo@gmail.com?subject=Contact%20%E2%80%94%20Madd%27ifa%20Njalo">
+                    {settings.email}
+                  </a>
                 </li>
                 <li>
                   <span class="contact-icon" aria-hidden="true">
@@ -930,7 +932,16 @@ const ld = {
                       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
                     </svg>
                   </span>
-                  <a href={'tel:' + settings.phone.replace(/\s+/g, '')}>{settings.phone}</a>
+                  <div class="contact-item-body">
+                    <a
+                      href="https://wa.me/33661731132?text=Bonjour%20Madd%27ifa%20Njalo%2C%20je%20souhaite%20%C3%A9changer%20avec%20vous."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {settings.phone}
+                    </a>
+                    <span class="contact-sub-badge">WhatsApp</span>
+                  </div>
                 </li>
                 {settings.address && (
                   <li>
@@ -940,7 +951,25 @@ const ld = {
                         <circle cx="12" cy="10" r="3" />
                       </svg>
                     </span>
-                    <span>{settings.address}</span>
+                    <div class="contact-item-body">
+                      <a
+                        href="https://www.google.com/maps/search/?api=1&query=Mertzwiller%2C+Bas-Rhin%2C+Alsace%2C+France"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Ouvrir l'itinéraire dans Google Maps"
+                      >
+                        {settings.address}
+                      </a>
+                      <a
+                        class="contact-route-pill"
+                        href="https://waze.com/ul?q=Mertzwiller%2C+France&navigate=yes"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Calculer l'itinéraire avec Waze"
+                      >
+                        Waze ↗
+                      </a>
+                    </div>
                   </li>
                 )}
               </ul>

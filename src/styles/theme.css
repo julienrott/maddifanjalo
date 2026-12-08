@@ -944,6 +944,41 @@ body {
   color: var(--accent);
   border-color: var(--accent);
 }
+.contact-item-body {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.55rem;
+}
+.contact-sub-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.52rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--olive-soft);
+  color: var(--olive);
+  border: 1px solid rgba(78, 97, 81, 0.22);
+}
+.contact-list a.contact-route-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.58rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: var(--bg-alt);
+  color: var(--olive);
+  border: 1px solid rgba(78, 97, 81, 0.28);
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.contact-list a.contact-route-pill:hover {
+  background: var(--olive);
+  border-color: var(--olive);
+  color: #FFFFFF;
+}
 
 /* Zone Certifications & Réassurance (ACACED & TAV + affiliations) */
 .certifications-box {
