@@ -922,9 +922,24 @@ const ld = {
                       <path d="m22 7-10 6L2 7" />
                     </svg>
                   </span>
-                  <a href="mailto:maddifa.njalo@gmail.com?subject=Contact%20%E2%80%94%20Madd%27ifa%20Njalo">
-                    {settings.email}
-                  </a>
+                  <div class="contact-item-body">
+                    <a
+                      href="https://mail.google.com/mail/?view=cm&fs=1&to=maddifa.njalo@gmail.com&su=Contact%20%E2%80%94%20Madd%27ifa%20Njalo"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Écrire un message dans Gmail"
+                    >
+                      {settings.email}
+                    </a>
+                    <button
+                      type="button"
+                      class="contact-copy-pill"
+                      data-copy-email={settings.email}
+                      aria-label={`Copier l'adresse ${settings.email}`}
+                    >
+                      Copier
+                    </button>
+                  </div>
                 </li>
                 <li>
                   <span class="contact-icon" aria-hidden="true">
@@ -1027,7 +1042,22 @@ const ld = {
 
             <div class="contact-form-card">
               <h3>Envoyer un message</h3>
-              <form id="contact-form" class="contact-form" data-email={settings.email}>
+              <form
+                id="contact-form"
+                class="contact-form"
+                data-email={settings.email}
+                data-form-endpoint={settings.formEndpoint || ''}
+                data-web3forms-key={settings.web3formsKey || ''}
+              >
+                <input
+                  type="text"
+                  name="_honey"
+                  tabindex="-1"
+                  autocomplete="off"
+                  class="sr-only"
+                  aria-hidden="true"
+                />
+
                 <div class="form-row">
                   <div class="form-field">
                     <label for="contact-name">Nom &amp; Prénom *</label>
@@ -1066,15 +1096,13 @@ const ld = {
                 </div>
 
                 <div class="form-footer">
-                  <span class="form-hint">* Champs requis — ouvre votre messagerie pré-remplie.</span>
-                  <button type="submit" class="btn-primary">Envoyer mon message</button>
+                  <span class="form-hint">* Champs requis</span>
+                  <button type="submit" id="contact-submit" class="btn-primary">
+                    <span class="btn-label">Envoyer mon message</span>
+                  </button>
                 </div>
 
-                <div id="contact-feedback" class="form-feedback" role="status" aria-live="polite">
-                  Votre message est prêt dans votre messagerie vers <strong>{settings.email}</strong>. Si votre client mail ne s'est pas ouvert automatiquement, vous pouvez copier notre adresse :
-                  <br />
-                  <button type="button" id="copy-email-btn">Copier l'adresse {settings.email}</button>
-                </div>
+                <div id="contact-feedback" class="form-feedback" role="status" aria-live="polite"></div>
               </form>
             </div>
           </div>
@@ -1087,46 +1115,157 @@ const ld = {
 
     <script is:inline>
       (() => {
-        const form = document.getElementById('contact-form');
-        const feedback = document.getElementById('contact-feedback');
-        const copyBtn = document.getElementById('copy-email-btn');
+        const copyText = async (text) => {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        };
 
-        if (form) {
-          form.addEventListener('submit', (e) => {
+        // Bouton simple pour copier l'adresse e-mail
+        document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+          let timer = null;
+          btn.addEventListener('click', async () => {
+            const addr = btn.getAttribute('data-copy-email') || '';
+            try {
+              await copyText(addr);
+              btn.textContent = 'Copié ✓';
+              btn.classList.add('is-copied');
+            } catch {
+              btn.textContent = addr;
+            }
+            if (timer) clearTimeout(timer);
+            timer = setTimeout(() => {
+              btn.textContent = 'Copier';
+              btn.classList.remove('is-copied');
+            }, 2600);
+          });
+        });
+
+        // Envoi réel direct du formulaire (Formspree / Web3Forms / FormSubmit)
+        const form = document.getElementById('contact-form');
+        const submitBtn = document.getElementById('contact-submit');
+        const btnLabel = submitBtn?.querySelector('.btn-label');
+        const feedback = document.getElementById('contact-feedback');
+
+        const setFeedback = (type, html) => {
+          if (!feedback) return;
+          feedback.className = `form-feedback is-visible form-feedback--${type}`;
+          feedback.innerHTML = html;
+        };
+
+        if (form && submitBtn) {
+          form.addEventListener('submit', async (e) => {
             e.preventDefault();
+
+            // Champ anti-spam honeypot
+            const honey = form.querySelector('input[name="_honey"]')?.value || '';
+            if (honey) return;
+
             const to = form.getAttribute('data-email') || 'maddifa.njalo@gmail.com';
+            const customEndpoint = (form.getAttribute('data-form-endpoint') || '').trim();
+            const web3formsKey = (form.getAttribute('data-web3forms-key') || '').trim();
+
             const name = form.querySelector('#contact-name')?.value.trim() || '';
             const email = form.querySelector('#contact-email')?.value.trim() || '';
             const phone = form.querySelector('#contact-phone')?.value.trim() || '';
             const subject = form.querySelector('#contact-subject')?.value || "Contact site Madd'ifa Njalo";
             const message = form.querySelector('#contact-message')?.value.trim() || '';
 
-            const bodyLines = [
-              `Bonjour,`,
-              ``,
-              message,
-              ``,
-              `---`,
-              `Nom : ${name}`,
-              `E-mail : ${email}`,
-              phone ? `Téléphone : ${phone}` : null,
-            ].filter((line) => line !== null);
+            // État de chargement
+            submitBtn.disabled = true;
+            submitBtn.setAttribute('aria-busy', 'true');
+            submitBtn.classList.add('is-loading');
+            if (btnLabel) btnLabel.textContent = 'Envoi en cours…';
+            if (feedback) feedback.className = 'form-feedback';
 
-            const mailtoUrl = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(`[Madd'ifa Njalo] ${subject}`)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
-            window.location.href = mailtoUrl;
-
-            if (feedback) feedback.classList.add('is-visible');
-          });
-        }
-
-        if (copyBtn && form) {
-          copyBtn.addEventListener('click', async () => {
-            const to = form.getAttribute('data-email') || 'maddifa.njalo@gmail.com';
             try {
-              await navigator.clipboard.writeText(to);
-              copyBtn.textContent = `Adresse copiée : ${to}`;
-            } catch {
-              copyBtn.textContent = to;
+              let endpoint = '';
+              let payload = {};
+
+              if (customEndpoint) {
+                // Endpoint Formspree ou endpoint personnalisé
+                endpoint = customEndpoint;
+                payload = {
+                  name,
+                  email,
+                  phone,
+                  subject: `[Madd'ifa Njalo] ${subject}`,
+                  _subject: `[Madd'ifa Njalo] ${subject}`,
+                  message,
+                };
+              } else if (web3formsKey) {
+                // Endpoint Web3Forms configuré avec access_key
+                endpoint = 'https://api.web3forms.com/submit';
+                payload = {
+                  access_key: web3formsKey,
+                  from_name: name,
+                  name,
+                  email,
+                  phone,
+                  subject: `[Madd'ifa Njalo] ${subject}`,
+                  message,
+                };
+              } else {
+                // Endpoint direct prêt à l'emploi vers l'adresse de l'élevage (FormSubmit JSON)
+                endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(to)}`;
+                payload = {
+                  name,
+                  email,
+                  phone: phone || 'Non renseigné',
+                  _subject: `[Madd'ifa Njalo] ${subject}`,
+                  _replyto: email,
+                  _template: 'table',
+                  _captcha: 'false',
+                  sujet: subject,
+                  message,
+                };
+              }
+
+              const response = await fetch(endpoint, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Accept: 'application/json',
+                },
+                body: JSON.stringify(payload),
+              });
+
+              const result = await response.json().catch(() => ({}));
+              const isSuccess =
+                response.ok &&
+                result.success !== false &&
+                result.success !== 'false' &&
+                !result.error;
+
+              if (!isSuccess) {
+                throw new Error(result.message || result.error || `HTTP ${response.status}`);
+              }
+
+              form.reset();
+              setFeedback(
+                'success',
+                `<strong>Merci ${name.replace(/[<>&"]/g, '')} !</strong> Votre message a bien été envoyé à l'élevage Madd'ifa Njalo. Nous vous répondrons dans les plus brefs délais.`
+              );
+            } catch (err) {
+              setFeedback(
+                'error',
+                `<strong>L'envoi n'a pas pu aboutir pour le moment.</strong> Vous pouvez réessayer dans quelques instants, ou nous écrire directement sur <a href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=Contact%20%E2%80%94%20Madd%27ifa%20Njalo" target="_blank" rel="noopener noreferrer">Gmail (${to})</a> ou via WhatsApp.`
+              );
+            } finally {
+              submitBtn.disabled = false;
+              submitBtn.removeAttribute('aria-busy');
+              submitBtn.classList.remove('is-loading');
+              if (btnLabel) btnLabel.textContent = 'Envoyer mon message';
             }
           });
         }
