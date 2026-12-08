@@ -644,108 +644,11 @@ const ld = {
               ))}
             </div>
           </div>
-
-          <div id="standard" class="standard-block">
-            <div class="standard-header">
-              <span class="eyebrow">Standard FCI n° 146</span>
-              <h3>Le Rhodesian Ridgeback en 4 repères</h3>
-              <p>L'essentiel de cette race d'exception, fidèle à son standard originel d'Afrique australe.</p>
-            </div>
-
-            <div class="standard-grid">
-              {standardMarkers.map((item) => (
-                <article class="standard-card">
-                  <div class="standard-card-head">
-                    <span class="standard-icon" aria-hidden="true">
-                      {item.id === 'ridge' && (
-                        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M12 3c-2.2 0-4 1.6-4 3.6 0 1.4.8 2.6 2 3.2L12 21l2-11.2c1.2-.6 2-1.8 2-3.2C16 4.6 14.2 3 12 3z" />
-                          <circle cx="9.6" cy="6.6" r="0.8" fill="currentColor" />
-                          <circle cx="14.4" cy="6.6" r="0.8" fill="currentColor" />
-                        </svg>
-                      )}
-                      {item.id === 'gabarit' && (
-                        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M4 20h16M7 16V4m0 0-2.5 2.5M7 4l2.5 2.5M14 16V8m0 0-2.5 2.5M14 8l2.5 2.5" />
-                        </svg>
-                      )}
-                      {item.id === 'robe' && (
-                        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                          <circle cx="12" cy="12" r="4" />
-                          <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" />
-                        </svg>
-                      )}
-                      {item.id === 'temperament' && (
-                        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M12 20.5s-7-4.5-9-8.8C1.5 8.5 3.6 5 7 5c2 0 3.6 1.1 5 2.8C13.4 6.1 15 5 17 5c3.4 0 5.5 3.5 4 6.7-2 4.3-9 8.8-9 8.8z" />
-                        </svg>
-                      )}
-                    </span>
-                    <span class="standard-tag">{item.tag}</span>
-                  </div>
-                  <h4>{item.title}</h4>
-                  <p>{item.text}</p>
-                </article>
-              ))}
-            </div>
-
-            <div class="standard-doc-panel">
-              <div
-                class="standard-plate"
-                data-lightbox
-                data-lightbox-src={base + 'images/standard/Standard_Rhodesian_Ridgeback_FCI.jpg'}
-                data-lightbox-caption="Standard FCI n° 146 — Planche morphologique officielle du Rhodesian Ridgeback"
-                data-lightbox-group="standard"
-                tabindex="0"
-                role="button"
-                aria-label="Agrandir la planche officielle du standard FCI n° 146"
-              >
-                <img
-                  src={base + 'images/standard/Standard_Rhodesian_Ridgeback_FCI.jpg'}
-                  alt="Planche officielle du standard FCI n° 146 du Rhodesian Ridgeback"
-                  loading="lazy"
-                />
-                <span class="standard-plate-hint">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="11" cy="11" r="8" />
-                    <path d="m21 21-4.3-4.3M11 8v6M8 11h6" />
-                  </svg>
-                  Cliquer pour agrandir la planche officielle
-                </span>
-              </div>
-
-              <div class="standard-doc-copy">
-                <span class="badge badge--olive">Documentation officielle</span>
-                <h4>Consulter le Standard FCI n° 146 complet</h4>
-                <p>
-                  Retrouvez l'intégralité du standard officiel du Rhodesian Ridgeback publié par la Fédération Cynologique Internationale (morphologie, crête dorsale, allures et tempérament), en version française et anglaise.
-                </p>
-                <div class="standard-doc-links">
-                  <a
-                    class="btn-primary"
-                    href={base + 'documents/standard/Standard_Rhodesian_Ridgeback_FCI-fr.pdf'}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Standard FCI — Français (PDF)
-                  </a>
-                  <a
-                    class="btn-outline"
-                    href={base + 'documents/standard/Standard_Rhodesian_Ridgeback_FCI-en.pdf'}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    FCI Standard — English (PDF)
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
       <!-- ================================================================
-           2. SECTION VIE QUOTIDIENNE : Mosaïque éditoriale 2027 & Vidéo
+           2. SECTION VIE QUOTIDIENNE : Mosaïque éditoriale 2027 & Vidéos
            ================================================================ -->
       <section id="vie-quotidienne" class="band band--sand">
         <div class="band-inner">
@@ -841,10 +744,112 @@ const ld = {
       </section>
 
       <!-- ================================================================
-           3. SECTION INSTAGRAM : Aperçu visuel + QR code + lien direct
+           3. SECTION STANDARD FCI N° 146 : 4 repères, planche & PDF FR/EN
+           ================================================================ -->
+      <section id="standard" class="band band--alabaster">
+        <div class="band-inner">
+          <div class="section-header">
+            <span class="eyebrow">Standard FCI n° 146</span>
+            <h2>Le Rhodesian Ridgeback en 4 repères</h2>
+            <p class="section-lead">L'essentiel de cette race d'exception, fidèle à son standard originel d'Afrique australe.</p>
+          </div>
+
+          <div class="standard-grid">
+            {standardMarkers.map((item) => (
+              <article class="standard-card">
+                <div class="standard-card-head">
+                  <span class="standard-icon" aria-hidden="true">
+                    {item.id === 'ridge' && (
+                      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3c-2.2 0-4 1.6-4 3.6 0 1.4.8 2.6 2 3.2L12 21l2-11.2c1.2-.6 2-1.8 2-3.2C16 4.6 14.2 3 12 3z" />
+                        <circle cx="9.6" cy="6.6" r="0.8" fill="currentColor" />
+                        <circle cx="14.4" cy="6.6" r="0.8" fill="currentColor" />
+                      </svg>
+                    )}
+                    {item.id === 'gabarit' && (
+                      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 20h16M7 16V4m0 0-2.5 2.5M7 4l2.5 2.5M14 16V8m0 0-2.5 2.5M14 8l2.5 2.5" />
+                      </svg>
+                    )}
+                    {item.id === 'robe' && (
+                      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" />
+                      </svg>
+                    )}
+                    {item.id === 'temperament' && (
+                      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 20.5s-7-4.5-9-8.8C1.5 8.5 3.6 5 7 5c2 0 3.6 1.1 5 2.8C13.4 6.1 15 5 17 5c3.4 0 5.5 3.5 4 6.7-2 4.3-9 8.8-9 8.8z" />
+                      </svg>
+                    )}
+                  </span>
+                  <span class="standard-tag">{item.tag}</span>
+                </div>
+                <h4>{item.title}</h4>
+                <p>{item.text}</p>
+              </article>
+            ))}
+          </div>
+
+          <div class="standard-doc-panel">
+            <div
+              class="standard-plate"
+              data-lightbox
+              data-lightbox-src={base + 'images/standard/Standard_Rhodesian_Ridgeback_FCI.jpg'}
+              data-lightbox-caption="Standard FCI n° 146 — Planche morphologique officielle du Rhodesian Ridgeback"
+              data-lightbox-group="standard"
+              tabindex="0"
+              role="button"
+              aria-label="Agrandir la planche officielle du standard FCI n° 146"
+            >
+              <img
+                src={base + 'images/standard/Standard_Rhodesian_Ridgeback_FCI.jpg'}
+                alt="Planche officielle du standard FCI n° 146 du Rhodesian Ridgeback"
+                loading="lazy"
+              />
+              <span class="standard-plate-hint">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3M11 8v6M8 11h6" />
+                </svg>
+                Cliquer pour agrandir la planche officielle
+              </span>
+            </div>
+
+            <div class="standard-doc-copy">
+              <span class="badge badge--olive">Documentation officielle</span>
+              <h4>Consulter le Standard FCI n° 146 complet</h4>
+              <p>
+                Retrouvez l'intégralité du standard officiel du Rhodesian Ridgeback publié par la Fédération Cynologique Internationale (morphologie, crête dorsale, allures et tempérament), en version française et anglaise.
+              </p>
+              <div class="standard-doc-links">
+                <a
+                  class="btn-primary"
+                  href={base + 'documents/standard/Standard_Rhodesian_Ridgeback_FCI-fr.pdf'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Standard FCI — Français (PDF)
+                </a>
+                <a
+                  class="btn-outline"
+                  href={base + 'documents/standard/Standard_Rhodesian_Ridgeback_FCI-en.pdf'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  FCI Standard — English (PDF)
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           4. SECTION INSTAGRAM : Aperçu visuel + QR code + lien direct
            ================================================================ -->
       {instaCards.length > 0 && (
-        <section id="instagram" class="band band--alabaster">
+        <section id="instagram" class="band band--sand">
           <div class="band-inner">
             <div class="section-header">
               <span class="eyebrow">Suivez nos aventures</span>
@@ -895,9 +900,9 @@ const ld = {
       )}
 
       <!-- ================================================================
-           4. SECTION CONTACT : Coordonnées, Certifications ACACED/TAV & Formulaire
+           5. SECTION CONTACT : Coordonnées, Certifications ACACED/TAV & Formulaire
            ================================================================ -->
-      <section id="contact" class="band band--sand">
+      <section id="contact" class="band band--alabaster">
         <div class="band-inner">
           <div class="section-header">
             <span class="eyebrow">Échanger autour de votre projet</span>
